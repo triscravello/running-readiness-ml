@@ -1,0 +1,220 @@
+{
+  "schema_version": "level8-restricted-closure/1",
+  "document_note": "Prospective restricted closure contract authorized 2026-12-02. It is not equivalence to the original L8-4D or L8-5 definitions, which were not recovered. This is a pre-commit closure record: it describes the state before the two authorized local commits, and no commit described here had occurred when it was written. It contains no digest of itself and no future commit or tree identity.",
+  "scope": "Synthetic educational feature experiment. Development-only. Not a validated coaching system.",
+  "overall_disposition": "IMPLEMENTATION COMPLETE WITH RESTRICTED DEVELOPMENT-ONLY ACCEPTANCE; RUNTIME CONSTRUCTION COMPLETE WITH QUALIFIED ACCEPTANCE; FULL PACKAGED OPERATIONAL VERIFICATION INCOMPLETE",
+  "closure_status": "Two exact local commits are authorized. Formal closure is established only after both commits are created and a final repository audit passes, as reported by the execution report and not by this record.",
+  "final_content_acceptance": {
+    "status": "QUALIFIED ACCEPTANCE",
+    "limitation": "Technical claims rely on bounded source reads and selected historical-record reads, not fresh application testing or independent re-verification of the complete evidence history."
+  },
+  "terminology": {
+    "implementation_completion": "The explanation and comparison functionality exists in the repository",
+    "runtime_construction_acceptance": "Qualified: accepted only under the restricted C2 contract",
+    "full_packaging_acceptance": "NOT ACHIEVED",
+    "actual_C3": "NOT CONSUMED: no attempt occurred, so it did not run and fail",
+    "actual_C3_operational_behavior": "NOT VERIFIED",
+    "C4_and_C5": "NOT COMPLETED",
+    "original_C3_specification_equivalence": "NOT ESTABLISHED",
+    "restricted_level_8_closure": "Depends on the two authorized local commits and the final audit; not established by this record"
+  },
+  "procedural_disposition": {
+    "step": "L8-5 restricted closure documentation",
+    "reported_mandatory_audit": "13/13 PASS, within its demonstrated scope",
+    "strict_procedural_compliance": "FAIL",
+    "deviation": "Two scratch files not authorized by that step were created in the session scratchpad outside the repository, and later deleted",
+    "retrospective_authorization": "None; deletion does not authorize their creation",
+    "repository_contamination": "None reported",
+    "final_content_acceptance": "QUALIFIED ACCEPTANCE (see final_content_acceptance)",
+    "local_commits": "Two exact commits authorized; not yet reflected in this record",
+    "earlier_checkpoint_dispositions": "Unchanged"
+  },
+  "milestone_dispositions": {
+    "L8-0": "NOT ESTABLISHED here: no retained record in this repository",
+    "L8-1_numerical": "Engine matched an independent exact oracle on 500 development-range inputs (historical record)",
+    "L8-2D_mixed_load": "FAIL",
+    "L8-2DF_fault_diagnostic": "FAIL (diagnostic, not an acceptance)",
+    "L8-2DS_stability": "NOT VERIFIED",
+    "L8-2DSV_resource_lifecycle": "PASS",
+    "L8-2DA_operational_acceptance": "FAIL",
+    "L8-2DAV_reconciliation": "FAIL (original result unchanged)",
+    "L8-3_comparison": "IMPLEMENTATION COMPLETE - RESTRICTED DEVELOPMENT-ONLY SCOPE; L8-3D and L8-3DI remain FAIL overall",
+    "L8-3DIV_real_artifact_check": "PASS, limited to four staged serving artifacts",
+    "full_operational_acceptance": "FAIL",
+    "comparison_mixed_load_performance": "NOT VERIFIED",
+    "production_readiness_claim": false
+  },
+  "packaging_dispositions": {
+    "C1": "CLOSED under accepted consolidated scope",
+    "C2": "CLOSED under qualified restricted point-in-time acceptance",
+    "C3R": "16/16 synthetic PASS, procedural qualifications",
+    "C3P": "15/15 synthetic PASS, procedural qualifications",
+    "C3E": "technical FAIL, procedural FAIL",
+    "resource_evaluator": "16/16 synthetic PASS",
+    "C3ER": "22/22 synthetic PASS, qualified progression, strict original acceptance FAIL, procedural FAIL",
+    "C3F": "47/48 recorded cases PASS, overall technical FAIL, procedural FAIL, pre-freeze FAIL, unfrozen and unsealed",
+    "actual_C3": "NOT CONSUMED, discontinued without an attempt",
+    "C4": "NOT COMPLETED",
+    "C5": "NOT COMPLETED",
+    "aggregation_note": "Overlapping campaigns are not summed into a count of distinct verified requirements."
+  },
+  "historical_checkpoint_results": {
+    "C3F_failed_case": {
+      "case": "D03",
+      "result": "FAIL",
+      "recorded": {
+        "helper_exit": 1,
+        "helper_report": "absent",
+        "helper_alive_at_stop": true,
+        "fixture_stall_established": true,
+        "fixture_stopping": true,
+        "stop_operation_seconds": 0.395,
+        "held_s": "no observation existed"
+      },
+      "passing_comparison_D01": {"helper_exit": 3, "held_s": 2.036, "ended": "closed_by_server"},
+      "corrected_diagnosis": "D03 failed at the helper exit requirement. The earlier attribution to the 1.5 second threshold is withdrawn. The probable cause is a synthetic fixture shared-state race (non-atomic writes with concurrent polling). The exact exception and root cause are NOT ESTABLISHED because helper stderr was not retained. No production judge defect is demonstrated.",
+      "observability_limit": "Helper liveness and a later server-closed report do not independently prove the stalled upload existed throughout the required interval."
+    },
+    "deviations": "Historical deviations are not retrospectively authorized. Historical failures are not converted to PASS."
+  },
+  "evidence_references": {
+    "repository_records": [
+      "verification/level8/comparison_verification.json",
+      "verification/level8/fault_recovery.json",
+      "verification/level8/frozen_classification.json",
+      "verification/level8/loadgen_verification.json",
+      "verification/level8/mixed_load.json",
+      "verification/level8/numerical_verification.json",
+      "verification/level8/operational_acceptance.json",
+      "verification/level8/stability_characterization.json"
+    ],
+    "packaging_pin_source": {
+      "description": "Sealed C2BR5B specification, which pins the seven unchanged packaging files",
+      "file": "continuation-c2br5b/c2br5-specification-r2.md",
+      "size_bytes": 107805,
+      "sha256": "cf755a86da9c4eda2e3ff6913bbc75cb2f26af8e4dc4df312afddd5fe27754e2",
+      "location": "local evidence root outside the repository"
+    },
+    "runtime_image": {
+      "tag": "running-readiness-level8:5.0.0",
+      "image_id": "sha256:2265f3a076ccc0456af1a586c6c7013ffbab30184a50aedbb1813e0fb6388d28",
+      "basis": "recorded in sealed evidence; Docker was not queried when this record was written",
+      "base_image": "running-readiness-level7:4.0.0 = sha256:2335bca6985513d1db7079f3cf43391da91b193dd475fe5f7303dadde9c2d099 (as written in Dockerfile.level8)"
+    },
+    "sealed_successor_sets": {
+      "basis": "Seal-status file digests observed 2026-12-02 against previously pinned values. This observed the status files only; it did not re-verify the sealed trees.",
+      "sets": [
+        {"label": "C2BR6A", "entries": 8765, "list_sha256": "6f718a4ae4f1d3f7b8e70cbdd131c92c7968df5061e8b05047560b5814f7ab37", "status_sha256": "172cc9a575950e2fe1061d8748039ee706ed7c7b25b42ff83e2054c39af85fad"},
+        {"label": "C2BR6B", "entries": 112, "list_sha256": "2a5e1c71cb54fa4a1b0ca9d84993cf4245eefbe0698b4f9460b028fe864bf613", "status_sha256": "f3138812638b324354c8c124263b00ddd767e8c362062993f2781f8b6c145395"},
+        {"label": "C2BR6C", "entries": 287, "list_sha256": "2a66dc64b2e8156e6535d4e8fb30cf54753c4f4e11d5a11f018b3405dad7c52d", "status_sha256": "3d706097094ead8155663a3a075dce8ecc4dbe135c8e0029e55b3f7a7264f926"},
+        {"label": "C2BR6D", "entries": 424, "list_sha256": "03e7d9e2ba275f8150db2f4131bd478717b005becc00ad4aec3ddccacefa7266", "status_sha256": "ffb5f8d3bdb0ffeaabee2716906f4e81b050adaf7009d27c180b00ca29a80e00"},
+        {"label": "C2BR6E", "entries": 178, "list_sha256": "9f4f4cde6954989524c0791455acb5e410d4b8ed25e2008e752faa2c5fd1e2a0", "status_sha256": "eb0f97675944297541bb72ed5bffdd67aec0f63621a24b53533b90e243400d4a"},
+        {"label": "C2S1", "entries": 463, "list_sha256": "eb2c0ac3eafb33a956fd804599eeb51b455f7062522ad9b84c6a2dc3e5b00b56", "status_sha256": "d75cba93ca59a2b10ab8fd650a7c53d118b8381991ca655cc0717b059f824383"},
+        {"label": "C2S1R", "entries": 599, "list_sha256": "5fa92e7775e41ea6cc397b633f166f6906301fb6cd6f9119e3da32ab9d0bd1d3", "status_sha256": "d9525e1b0be40ae422d99f5f1d155f7051fda5c8848f337c93b42c0c5c40553f"},
+        {"label": "C2BR6", "entries": 17, "list_sha256": "0aeac1abf6eeb75d62f9071911c449b795eff284676dcc39853e3e0118d08927", "status_sha256": "c2205b5b60b6ebcd206f549c84c2127b3ec5173f6c5e3e378d2816b11caa7b26"},
+        {"label": "C3R", "entries": 95, "list_sha256": "0396eac289b3cf0a178852167c5eb5b654f39af3b18b446ff3ed55ed45fce62b", "status_sha256": "0647f3fc5fe76d196fc438f2dc197801a0b80efbde112904e0604d2de1adfac2"},
+        {"label": "C3P", "entries": 110, "list_sha256": "1c60e9598359b7712c57aea655cdcc798e290486554984c2b5929a5edd58eeae", "status_sha256": "e6dd890b988020c11634b6531adaf6061a88582d20a15a5f5e42692b09d89067"},
+        {"label": "C3E", "entries": 645, "list_sha256": "681febbeaf2f07fa015df75068bfafcb2defa83e825a324803d8861e91bdcdc8", "status_sha256": "77c656b83ab40a5531268679911e436c2e5c57000327a510671d129460c39fec"},
+        {"label": "C3ER", "entries": 3395, "list_sha256": "a5bde144f1578e18dbc165dfe47a46666ab8f37ea2ed3e245afa1200080ee9b5", "status_sha256": "7f6793956ae156cf9711d89c634a64799f58a37327668949899b171dfd23b16e"}
+      ],
+      "note": "The entry counts of these twelve sets sum to 15,090, matching the recorded recovered successor partition."
+    },
+    "C3R_seal_membership_of_corrected_client": {
+      "member_path_in_seal": "src/level8_packaged_client_c3r.py",
+      "seal_entries": 95,
+      "seal_list_sha256": "0396eac289b3cf0a178852167c5eb5b654f39af3b18b446ff3ed55ed45fce62b",
+      "seal_status_sha256": "0647f3fc5fe76d196fc438f2dc197801a0b80efbde112904e0604d2de1adfac2"
+    }
+  },
+  "historical_inventory_last_established": {
+    "basis": "Previously recorded totals; not freshly re-verified by this record",
+    "normal_sealed_sets": 31,
+    "normal_checksum_entries": 38180,
+    "engine_partition": {"sets": 19, "entries": 23090},
+    "recovered_successor_partition": {"sets": 12, "entries": 15090},
+    "damaged_C2BR4B": {"original_entries": 93, "matching": 92, "known_mismatches": 1, "original_seal": "INVALID"},
+    "combined": {"sets": 32, "original_entries": 38273},
+    "gate_A": "frozen and unsealed",
+    "attachments_preserved": 3,
+    "prior_config_real_json": "preserved unchanged as last observed"
+  },
+  "C3F_preservation_status": {
+    "state": "failed, unfrozen, unsealed checkpoint outside the normal sealed inventory",
+    "last_reported_metadata": {
+      "inventory_entries": 3461,
+      "allocated_kib": 64840,
+      "final_fixture_ledger_bytes": 12689522,
+      "smoke_fixture_ledger_bytes": 12689529,
+      "ledger_modes": "0600",
+      "ledger_paths": [
+        "rehearsal/final/E2/support/reads-historical-before.jsonl",
+        "rehearsal/smokeslow/E2/support/reads-historical-before.jsonl"
+      ],
+      "content_digests": "NOT AVAILABLE: none were recorded for either ledger"
+    },
+    "pre_freeze": "FAIL: the two nested ledgers are ordinary-class files above the 4 MiB limit; allocation exceeded the 50 MiB target (under the 75 MiB ceiling)",
+    "lifecycle": "NOT RUN",
+    "distinctions": "Metadata observations are available. Full content integrity, a verified seal and technical acceptance are not established.",
+    "actions_not_taken": "No deletion, truncation, relocation, renaming, copying, freezing, sealing or schema expansion; failed fixture outputs are not reclassified."
+  },
+  "client_identities": {
+    "destination": "tests/level8_packaged_client.py",
+    "original": {"size_bytes": 44014, "sha256": "6b78e89d451a6d500ba8d1ec89a9c408dfe231f40e53739c12293d6846eebef1"},
+    "corrected_c3r": {"size_bytes": 49986, "sha256": "9b9cfccc4e1f80bc0086fbce45db08724049956a949e638614123e091702a4dd"},
+    "corrected_source": "continuation-c3r/src/level8_packaged_client_c3r.py (sealed C3R, local evidence root)",
+    "claim_boundary": "Prior synthetic results apply to the exact corrected source identity. Adoption does not establish repository-context compatibility or live packaged behavior. No new client campaign was run."
+  },
+  "packaging_files_unchanged": [
+    {"path": "Dockerfile.level8", "size_bytes": 4537, "sha256": "471b06f0492257b543c8f834a200a893a0f2c879ba4adc3239b742161192ee69"},
+    {"path": "Dockerfile.level8-verify", "size_bytes": 5800, "sha256": "14fc552282da7d39572ad288ecdb539cf449bec347610f448a30adc684a36754"},
+    {"path": "packaging/level8_stage.py", "size_bytes": 28050, "sha256": "e9c36ad44d0008e633b3de7f771b8fea5ba61abc83875805edda5a91676a1a48"},
+    {"path": "packaging/level8/serving-manifest.json", "size_bytes": 696, "sha256": "a007e449a7728f632d63ba3709109997db88e0bfe52e35b7f4263d1fc4d2b12a"},
+    {"path": "requirements-level8-test.lock", "size_bytes": 1183, "sha256": "1dd064f34711236d5ba2d874501c7880ace384d63981d4ff48fcb89af198a3fc"},
+    {"path": "tests/test_frozen_isolated_linux.py", "size_bytes": 13958, "sha256": "d89fe76c4f2601e6cad71a0da11e8ab978d82e09f5583464b8fc9445cb4e8524"},
+    {"path": "tests/test_level8_stage.py", "size_bytes": 28528, "sha256": "a064ee02681f705e778ec27537870a51059d291a809c5df441be7184ecbbdad4"}
+  ],
+  "unverified_claims": [
+    "Live API behavior of the packaged runtime",
+    "Live burst overload",
+    "Live shutdown and stalled-upload behavior",
+    "Live process and descendant observations",
+    "Live startup-failure verification",
+    "Container-mode prctl behavior",
+    "Original C3 specification equivalence (NOT ESTABLISHED)",
+    "Comparison mixed-load performance",
+    "Historical dataset non-access and content preservation",
+    "Model contamination from the historical holdout-access incident (NOT ESTABLISHED)",
+    "Model generalization, medical validity and coaching validity (NOT ESTABLISHED)"
+  ],
+  "known_limitations": [
+    "Synthetic educational feature experiment, not a validated coaching system",
+    "Development-only scope",
+    "Historical v1 preprocessing used development-wide mean imputation before splitting; the full inherited history is not claimed leakage-free",
+    "Holdout independence is not restored",
+    "No dataset-free runtime claim: inherited image layers are not claimed dataset-free",
+    "No continuous preservation claim: preservation observations are point-in-time",
+    "No complete packaged operational acceptance",
+    "No production readiness claim",
+    "Attribution describes model behavior and is not a causal determination or a medical recommendation"
+  ],
+  "level_11_transition_constraints": {
+    "permitted_basis": "Deterministic fixtures or a separately authorized development-only service",
+    "forbidden_claims": "Packaged readiness or availability guarantees",
+    "must_account_for": [
+      "GET /health is liveness, not explanation readiness",
+      "Strict input validation and narrower explanation-eligibility ranges",
+      "Structured error responses",
+      "503 overload (Retry-After 1) and unavailable (Retry-After 5) handling",
+      "504 deadline responses",
+      "Schema versions explanation.v1 and comparison.v1",
+      "Fixed feature ordering",
+      "Development-only model limitations"
+    ],
+    "not_authorized": "Any dashboard implementation, scaffolding, database or dependency"
+  },
+  "commit_authorization": {
+    "state": "Two exact local commits are authorized; no third commit is authorized. Their creation is not asserted by this record.",
+    "proposed_commit_1": "Add Level 8 container packaging and verification tooling",
+    "proposed_commit_2": "Document Level 8 restricted acceptance and verification limits"
+  }
+}

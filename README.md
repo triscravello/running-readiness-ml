@@ -1,6 +1,6 @@
 # Secure Running-Readiness Predictor: A Group-Safe, Leakage-Resistant ML System
 
-An end-to-end, production-grade machine learning system designed to predict an athlete's next-day running-readiness. This repository tracks the evolution of the prediction pipeline from raw data contracts (Level 1) to a secure, containerized CPU inference service protected by multi-stage Docker builds, strict input-validation schemas, and cryptographic fail-closed lineage verification (Level 7).
+An end-to-end, production-oriented, development-only machine learning system designed to predict an athlete's next-day running-readiness. This repository tracks the evolution of the prediction pipeline from raw data contracts (Level 1) to a secure, containerized CPU inference service protected by multi-stage Docker builds, strict input-validation schemas, and cryptographic fail-closed lineage verification (Level 7).
 
 ---
 
@@ -67,6 +67,12 @@ An end-to-end, production-grade machine learning system designed to predict an a
   * `strict=True` and range validation (e.g., resting heart rate restricted to `[30.0, 220.0]`).
   * `allow_inf_nan=False`: Blocking mathematically unstable values.
 * **Multi-Stage Containerization:** Docker images target `linux/amd64`. The Level 7 build stages an explicit allowlist context (`src/level7_package.py`), runs the service tests and the bundle-isolation tests in a test stage (the bundle tests cannot be skipped there), and produces a runtime image that holds only the three serving artifacts, the manifest, the lineage attestation, and the two service modules. Inspection of the existing image found no training, test, or holdout files. The model is a synthetic educational experiment with development-only evidence, not a validated coaching system.
+
+### Level 8: Integrated Gradients Explanations & Scenario Comparison (Restricted, Development-Only)
+* **Implemented functionality:** `POST /v1/explanations` returns an Integrated Gradients attribution of the model's pre-sigmoid logit against a standardized zero-vector (development-mean) baseline, run in a bounded, isolated worker process. `POST /v1/comparisons` returns a deterministic modified-minus-original comparison of two scenarios. The Level 7 `GET /health` and `POST /predict` routes are unchanged.
+* **Restricted acceptance:** implementation and runtime construction are complete with qualified, development-only acceptance. **Packaged operational verification is incomplete**: the actual packaged API and lifecycle run was never executed, and the repository's own records show full operational acceptance as **FAIL**. This is not a production-readiness claim.
+* **Claim boundaries:** attributions describe model behavior, not causes. The model is a synthetic educational experiment with no demonstrated generalization and no medical or coaching validity, and holdout independence is not restored.
+* Details, error contracts, evidence map and limitations: [docs/level-8-explain.md](docs/level-8-explain.md). No Level 8 startup or deployment instructions are given here because none are verified.
 
 ---
 
