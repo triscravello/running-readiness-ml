@@ -1,0 +1,81 @@
+# Level 8 runtime image: a local, development-only derivative of the existing Level 7 image.
+#
+# Build ONLY from a context produced by packaging/level8_stage.py (profile A), never from the
+# repository root. Intended tag: running-readiness-level8:5.0.0, platform linux/amd64, built with
+# --pull=false and --network=none. Those two flags are partial controls; they do not show that
+# the builder made no external request.
+#
+# The base tag cannot be pinned to an image ID here. Before and after building, the operator
+# checks that running-readiness-level7:4.0.0 is
+# sha256:2335bca6985513d1db7079f3cf43391da91b193dd475fe5f7303dadde9c2d099
+# and afterwards that the new image's layer list begins with that image's layers.
+#
+# Inherited layers (including the old /app directory) are carried unchanged. Nothing here reads,
+# copies, removes or reuses anything from them. They are not claimed to be dataset-free, and the
+# pin check below does not authenticate the manifest's provenance.
+FROM running-readiness-level7:4.0.0
+
+USER root
+
+# Only the ten hash-locked additions. The lock and wheels are bind-mounted, so no layer keeps them.
+RUN --mount=type=bind,source=requirements-level8.lock,target=/tmp/requirements-level8.lock \
+    --mount=type=bind,source=wheelhouse,target=/tmp/wheelhouse \
+    python -m pip install --disable-pip-version-check --no-index --find-links=/tmp/wheelhouse \
+      --only-binary=:all: --no-deps --require-hashes --no-cache-dir \
+      -r /tmp/requirements-level8.lock \
+    && python -m pip check \
+    && python -c "import platform, sys; sys.exit(0 if platform.machine() == 'x86_64' else 1)"
+
+WORKDIR /srv/level8
+
+COPY app/level7_runtime.py /srv/level8/level7_runtime.py
+COPY app/level7_service.py /srv/level8/level7_service.py
+COPY app/level8_explain.py /srv/level8/level8_explain.py
+COPY app/level8_worker.py /srv/level8/level8_worker.py
+COPY app/level8_dispatch.py /srv/level8/level8_dispatch.py
+COPY app/level8_schemas.py /srv/level8/level8_schemas.py
+COPY app/level8_service.py /srv/level8/level8_service.py
+COPY app/level8_compare.py /srv/level8/level8_compare.py
+COPY app/artifacts/v4/level6_preprocessor.json /srv/level8/artifacts/v4/level6_preprocessor.json
+COPY app/artifacts/v4/level6_selected_model.pt /srv/level8/artifacts/v4/level6_selected_model.pt
+COPY app/artifacts/v4/level7_deploy_handoff.json /srv/level8/artifacts/v4/level7_deploy_handoff.json
+COPY app/serving-manifest.json /srv/level8/serving-manifest.json
+
+# Root-owned, 0755 directories and 0644 files, named one by one. Then the four serving inputs
+# must match their approved SHA-256 pins or the build fails.
+RUN set -eu; \
+    chown 0:0 /srv/level8 /srv/level8/artifacts /srv/level8/artifacts/v4; \
+    chmod 0755 /srv/level8 /srv/level8/artifacts /srv/level8/artifacts/v4; \
+    cd /srv/level8; \
+    for f in level7_runtime.py level7_service.py level8_explain.py level8_worker.py \
+             level8_dispatch.py level8_schemas.py level8_service.py level8_compare.py \
+             artifacts/v4/level6_preprocessor.json artifacts/v4/level6_selected_model.pt \
+             artifacts/v4/level7_deploy_handoff.json serving-manifest.json; do \
+      chown 0:0 "$f"; chmod 0644 "$f"; \
+    done; \
+    printf '%s  %s\n' \
+      d59626ec299ed8389a43b41ba2d0a70b55d66652aede7792bf99d8e219a9caa9 artifacts/v4/level6_preprocessor.json \
+      ad5d50467e39e809aa49f1a6778f270072e6ca09e8ea3baa22b28cd0c5bb9bfb artifacts/v4/level6_selected_model.pt \
+      e498bf697174c58e2c8fc341622c5f4deafc58fd4c8111b0adac6194be66a952 artifacts/v4/level7_deploy_handoff.json \
+      a007e449a7728f632d63ba3709109997db88e0bfe52e35b7f4263d1fc4d2b12a serving-manifest.json \
+      | sha256sum --strict --check -
+
+ENV SERVING_ROOT=/srv/level8 \
+    HOME=/tmp \
+    MPLCONFIGDIR=/tmp/matplotlib \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONHASHSEED=42
+
+USER 10001:10001
+
+EXPOSE 8000
+
+# Liveness only: /health does not show that the explanation worker is ready.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+    CMD ["python", "-I", "-c", "import urllib.request as u; u.build_opener(u.ProxyHandler({})).open('http://127.0.0.1:8000/health', timeout=4).read(4096)"]
+
+# Exactly one server worker, no reload. Intended run flags: --read-only,
+# --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777, --cap-drop ALL,
+# --security-opt no-new-privileges, --init, and no mounts.
+ENTRYPOINT ["python", "-m", "uvicorn", "level8_service:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--timeout-graceful-shutdown", "5"]
+CMD []

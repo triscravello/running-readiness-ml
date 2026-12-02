@@ -1,0 +1,78 @@
+# Level 8 verification images (test-only; never shipped). ALWAYS pass --target.
+#
+# Each target is built from its own context produced by packaging/level8_stage.py:
+#   linux-verifier  profile B, base Level 5: synthetic fixtures only.
+#   real-verifier   profile D, base Level 5: the four approved artifacts. Staging, building and
+#                   running it need separate explicit authorization.
+#   c6-overlay      profile C, base the Level 8 runtime image: in-image regression tests.
+#
+# Before and after building, the operator checks that running-readiness-level5:2.15.0 is
+# sha256:87f3e46f2e825def609c8e4033445e367523f65e7566b944daf5dda9c75e6b1d
+# Whether the builder can build one target without resolving another target's base is NOT
+# VERIFIED. If it cannot, stop; do not split or extend this file without approval.
+
+# --------------------------------------------------------------------- synthetic Linux verifier
+FROM running-readiness-level5:2.15.0 AS linux-verifier
+USER root
+WORKDIR /work
+COPY tests/frozen_isolated.py /work/tests/frozen_isolated.py
+COPY tests/test_frozen_isolated.py /work/tests/test_frozen_isolated.py
+COPY tests/test_frozen_isolated_linux.py /work/tests/test_frozen_isolated_linux.py
+RUN set -eu; \
+    chmod 0755 /work /work/tests; \
+    chmod 0644 /work/tests/frozen_isolated.py /work/tests/test_frozen_isolated.py \
+      /work/tests/test_frozen_isolated_linux.py
+ENV HOME=/tmp \
+    PYTHONDONTWRITEBYTECODE=1
+USER 10001:10001
+# The runner loads each module by file path and checks the imported paths before any test runs.
+ENTRYPOINT ["python", "-I", "-B", "/work/tests/test_frozen_isolated_linux.py"]
+CMD []
+
+# ----------------------------------------------------------------- real four-artifact verifier
+FROM running-readiness-level5:2.15.0 AS real-verifier
+USER root
+WORKDIR /verifier
+COPY verifier/frozen_isolated.py /verifier/frozen_isolated.py
+COPY staging/serving-manifest.json /staging/serving-manifest.json
+COPY staging/artifacts/v4/level6_preprocessor.json /staging/artifacts/v4/level6_preprocessor.json
+COPY staging/artifacts/v4/level6_selected_model.pt /staging/artifacts/v4/level6_selected_model.pt
+COPY staging/artifacts/v4/level7_deploy_handoff.json /staging/artifacts/v4/level7_deploy_handoff.json
+COPY staging/frozen-hashes.json /staging/frozen-hashes.json
+COPY staging/frozen_classification.json /staging/frozen_classification.json
+RUN set -eu; \
+    chmod 0755 /verifier /staging /staging/artifacts /staging/artifacts/v4; \
+    chmod 0644 /verifier/frozen_isolated.py /staging/serving-manifest.json \
+      /staging/artifacts/v4/level6_preprocessor.json /staging/artifacts/v4/level6_selected_model.pt \
+      /staging/artifacts/v4/level7_deploy_handoff.json /staging/frozen-hashes.json \
+      /staging/frozen_classification.json
+ENV HOME=/tmp \
+    PYTHONDONTWRITEBYTECODE=1
+USER 10001:10001
+ENTRYPOINT ["python", "-I", "-B", "/verifier/frozen_isolated.py", "--staging-root", "/staging", "--inventory", "frozen-hashes.json", "--inventory-sha256", "7576dc779e8fa5bd4e8f76e06697f9f2c546129f4a16c4b69043bf7bde7c67d4", "--classification", "frozen_classification.json", "--classification-sha256", "0bbab2fd21674ca281827dd8986649f27845009994fe2d261da43ef7188a4a9f"]
+CMD []
+
+# --------------------------------------------------------------- C6 in-image regression overlay
+FROM running-readiness-level8:5.0.0 AS c6-overlay
+USER root
+# Only the three locked test additions; the lock and wheels are bind-mounted, outside /srv/level8.
+RUN --mount=type=bind,source=requirements-level8-test.lock,target=/tmp/requirements-level8-test.lock \
+    --mount=type=bind,source=wheelhouse-test,target=/tmp/wheelhouse-test \
+    python -m pip install --disable-pip-version-check --no-index --find-links=/tmp/wheelhouse-test \
+      --only-binary=:all: --no-deps --require-hashes --no-cache-dir \
+      -r /tmp/requirements-level8-test.lock \
+    && python -m pip check
+COPY tests/test_level8_image.py /srv/level8/tests/test_level8_image.py
+RUN set -eu; \
+    chmod 0755 /srv/level8/tests; \
+    chmod 0644 /srv/level8/tests/test_level8_image.py
+WORKDIR /srv/level8
+ENV LEVEL8_REQUIRE_IMAGE_TESTS=1
+USER 10001:10001
+HEALTHCHECK NONE
+# SERVING_ROOT is removed from the environment: the tamper test's subprocess would otherwise
+# verify the untampered application directory. The test file is loaded by its explicit path
+# (no reliance on how a "tests" package would resolve). Success needs exactly 7 tests run, none
+# skipped or expected to fail, with the service modules imported from /srv/level8.
+ENTRYPOINT ["/usr/bin/env", "-u", "SERVING_ROOT", "python", "-B", "-c", "import importlib.util as U, os, sys, unittest\nroot = '/srv/level8'\nif 'SERVING_ROOT' in os.environ or os.environ.get('LEVEL8_REQUIRE_IMAGE_TESTS') != '1' or os.getcwd() != root: sys.exit(2)\nsys.path[0] = root\nfor name in ('level7_service', 'level8_service'):\n    spec = U.find_spec(name)\n    if spec is None or spec.origin != root + '/' + name + '.py': sys.exit(2)\nspec = U.spec_from_file_location('test_level8_image', root + '/tests/test_level8_image.py')\nmodule = U.module_from_spec(spec)\nsys.modules[spec.name] = module\nspec.loader.exec_module(module)\nsuite = unittest.defaultTestLoader.loadTestsFromModule(module)\nif suite.countTestCases() != 7: sys.exit(2)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nwrong = [n for n in ('level7_runtime', 'level7_service', 'level8_service') if n in sys.modules and sys.modules[n].__file__ != root + '/' + n + '.py']\nok = result.wasSuccessful() and result.testsRun == 7 and not (result.skipped or result.expectedFailures or result.unexpectedSuccesses or wrong)\nprint('C6 RESULT:', 'PASS' if ok else 'FAIL', 'ran', result.testsRun, 'skipped', len(result.skipped), 'wrong-path modules', wrong)\nsys.exit(0 if ok else 1)"]
+CMD []

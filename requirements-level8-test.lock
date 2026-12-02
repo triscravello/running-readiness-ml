@@ -1,0 +1,13 @@
+# requirements-level8-test.lock: test-only additions for the Level 8 in-image regression overlay.
+# Target: Linux/amd64, CPython 3.15; applied on top of the Level 8 runtime image. Never part of the shipped runtime.
+# Install: pip install --no-index --find-links=<wheelhouse-test> --only-binary=:all: --no-deps --require-hashes --no-cache-dir -r requirements-level8-test.lock
+# Expected to be inherited, not listed here: anyio==4.16.0 idna==3.20 h11==0.16.0 (historical Level 7 inventory).
+# Runtime additions are locked separately in requirements-level8.lock.
+# Limits: dependency markers were evaluated off-target; offline install, package delta and pip check are
+# still unverified. Hashes match the package index; this does not authenticate publishers or show safety.
+certifi==2026.11.20 \
+    --hash=sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f  # certifi-2026.11.20-py3-none-any.whl
+httpcore==1.0.9 \
+    --hash=sha256:2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55  # httpcore-1.0.9-py3-none-any.whl
+httpx==0.28.1 \
+    --hash=sha256:d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad  # httpx-0.28.1-py3-none-any.whl
