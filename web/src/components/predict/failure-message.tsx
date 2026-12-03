@@ -1,4 +1,5 @@
 import type { ClientFailure } from "../../lib/client/types";
+import { FEATURE_LABELS } from "../../lib/features";
 
 const retry = (seconds?: number) => (seconds === undefined ? "" : ` Retry after ${seconds} s.`);
 
@@ -15,7 +16,12 @@ export function describeFailure(failure: ClientFailure): { title: string; body: 
         body: failure.issues.map((issue) => `${issue.loc.join(".")}: ${issue.msg}`).join("; "),
       };
     case "domain_violation":
-      return { title: "Outside the explanation domain", body: "The inputs are outside the explanation-eligibility ranges." };
+      return {
+        title: "Outside the explanation domain",
+        body: `The inputs are outside the explanation-eligibility ranges. ${failure.violations
+          .map((v) => [v.scenario, v.feature && FEATURE_LABELS[v.feature], `(${v.min} to ${v.max})`].filter(Boolean).join(" "))
+          .join("; ")}`,
+      };
     case "comparison_request_error":
       return { title: "The request was rejected", body: `Error code: ${failure.code}.` };
     case "overloaded":
@@ -23,7 +29,7 @@ export function describeFailure(failure: ClientFailure): { title: string; body: 
     case "unavailable":
       return { title: "Service unavailable", body: `Simulated unavailability.${retry(failure.retryAfterSeconds)}` };
     case "numerical_failure":
-      return { title: "Numerical check failed", body: "No result is shown." };
+      return { title: "Numerical check failed", body: "The response reported a failed numerical check. No result is shown." };
     case "deadline_exceeded":
       return { title: "Deadline exceeded", body: "The request was not completed in time." };
     case "cancelled":
@@ -37,10 +43,18 @@ export function describeFailure(failure: ClientFailure): { title: string; body: 
 
 export function FailureMessage({ failure }: { failure: ClientFailure }) {
   const { title, body } = describeFailure(failure);
+  const status = "httpStatus" in failure ? failure.httpStatus : undefined;
+  const code = "code" in failure ? failure.code : undefined;
   return (
     <div className="rounded-lg border-2 border-slate-400 bg-white p-4">
       <h3 className="font-semibold text-slate-900">{title}</h3>
       <p className="mt-1 text-sm break-words text-slate-700">{body}</p>
+      {(status !== undefined || code !== undefined) && (
+        <p className="mt-2 text-xs break-words text-slate-700">
+          {[status !== undefined && `Status ${status}`, code && `code ${code}`].filter(Boolean).join(", ")}. Fixture
+          mode: this is not an error from a live service.
+        </p>
+      )}
     </div>
   );
 }

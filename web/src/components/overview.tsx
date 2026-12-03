@@ -11,6 +11,7 @@ const CAPABILITIES = [
   },
   {
     title: "Explanation",
+    link: { href: "/explain", label: "Open the explanation workflow" },
     body: "Integrated Gradients attributions showing how the model's logit differs from a development-mean baseline.",
   },
   {
@@ -47,8 +48,8 @@ export function Overview() {
       <section aria-labelledby="status">
         <h2 id="status" className="text-xl font-semibold text-slate-900">Available now and planned</h2>
         <p className="mt-2 text-slate-700">
-          <strong>Available:</strong> this overview, and prediction in fixture mode. Explanation and comparison have no
-          screens yet.
+          <strong>Available:</strong> this overview, plus prediction and explanation in fixture mode. Scenario comparison has
+          no screen yet.
         </p>
         <ul className="mt-4 grid gap-4 md:grid-cols-3">
           {CAPABILITIES.map((item) => (

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const DESTINATIONS = [
   { href: "/", label: "Overview" },
   { href: "/predict", label: "Predict" },
+  { href: "/explain", label: "Explain" },
 ];
 
 export function SiteHeader() {

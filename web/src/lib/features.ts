@@ -8,3 +8,9 @@ export const FEATURE_LABELS: Record<Feature, string> = {
   soreness_score_evening: "Soreness score, evening",
   prior_injury: "Prior injury flag",
 };
+
+/** Only units that a field name itself states. */
+export const FEATURE_UNITS: Partial<Record<Feature, string>> = {
+  weekly_km_to_date: "km",
+  sleep_hours_last_night: "hours",
+};

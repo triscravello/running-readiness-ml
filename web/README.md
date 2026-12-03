@@ -4,7 +4,7 @@ Synthetic educational feature experiment, not a validated coaching system.
 
 ## Purpose and scope
 A local, development-only interface for exploring the model behind this repository. It has an overview page
-(`/`), a fixture-only prediction workflow (`/predict`), typed contracts and tests. It does not call any backend.
+(`/`), fixture-only prediction (`/predict`) and explanation (`/explain`) workflows, typed contracts and tests. It does not call any backend.
 
 ## Commands (run inside `web/`)
 Requires Node 22.12 or later (developed on 22.17.1).
@@ -15,7 +15,7 @@ Requires Node 22.12 or later (developed on 22.17.1).
 | `npm run dev` | Development server on 127.0.0.1:3000 |
 | `npm run build` then `npm start` | Production build, served on loopback |
 | `npm run lint` / `npm run typecheck` | Static checks |
-| `npm test` | Unit and component tests (Vitest), including form parsing and the prediction workflow |
+| `npm test` | Unit and component tests (Vitest), including form parsing and both workflows |
 | `npx playwright install --only-shell chromium` | One-time browser download |
 | `npm run build && npm run test:e2e` | Browser smoke tests (needs a current build; uses port 3100) |
 
@@ -56,6 +56,52 @@ decimals are shown when four would make the probability and threshold look equal
 **State.** Editing, choosing a preset or resetting clears the result, and a late response is ignored. Values
 stay in page memory only: no storage, cookies, URL parameters, analytics or logging. Reloading clears them.
 
+## Explanation route (`/explain`)
+
+**Eligibility.** Input must be a valid request *and* inside the explanation domain: weekly km 20 to 45, sleep
+hours 5.5 to 8, resting HR 45 to 57, soreness 0 to 10, prior injury 0 or 1 (inclusive). The form does not call
+the client for anything else. Invalid input and valid-but-ineligible input are reported differently. These are
+limits of the explanation method, not recommended values.
+
+**Matching.** Four presets have explanations: class 0, class 0 small change, class 1 and near the threshold.
+Other eligible inputs show "No fixture available".
+
+**Chart.** [Recharts](https://recharts.org) 3.10.1 (with `react-is` pinned to the React version) draws a
+horizontal diverging bar chart: positive right of zero, negative left, on a symmetric axis. Names and signed
+values are printed beside the bars; nothing depends on hover. Animation is off. Colours (blue, amber-brown)
+carry no good or bad meaning. A table repeats every value, and a selector shows one feature at a time.
+
+**Order.** Canonical order by default. "Largest magnitude first" is sorting done in the browser for display,
+with ties in canonical order. `explanation.v1` has no ranking.
+
+**Reading the values.** Attributions are logit units relative to baseline B0, not probabilities, and not causes.
+Positive contributes toward the `needs_recovery_next_day` logit; negative contributes away from it.
+
+**Baseline.** B0 is a zero vector in standardized space, which is the development-feature means in raw space.
+It is not an all-zero raw input and not an ideal or healthy runner. The fractional prior injury value is a
+mean. Fixture baseline numbers are synthetic.
+
+**Completeness.** The sum of attributions approximately equals output logit minus baseline logit. The documented
+tolerance is `|residual| <= 0.002 + 0.005 * |logit difference|`. The returned diagnostics are shown as they are;
+the response has no pass/fail field. This says nothing about accuracy, causality or usefulness.
+
+**Failures.** Field validation, domain violation, no fixture, overloaded, unavailable, numerical check failed,
+deadline exceeded, cancelled, transport failure and contract mismatch each have a message, with status, code
+and `Retry-After` when present. Nothing retries automatically. All are fixtures or test stand-ins; none comes
+from a live service, and the interface has no control for forcing them.
+
+**Test coverage of messages.** The explanation component tests render every family above, including the
+numerical-failure and domain-violation messages. Cancellation without a status is tested with a stand-in
+client. The comparison request errors have no screen yet.
+
+## Visualizations
+- `/predict`: a plain CSS bar showing probability against the threshold. Near the threshold the end of the
+  bar and the marker are hard to tell apart; read the printed numbers.
+- `/explain`: the Recharts chart above. At 360 px the plot is narrow, so very small attributions are only a
+  few pixels wide; read the printed values. A zero value has no visible bar.
+
+On narrow screens both routes place the result below the form, so you must scroll to it; focus does not move.
+
 ## Fixture limitations
 - All values are hand-chosen or derived once from hand-chosen logits and attributions. No model produced them.
 - The baseline values, artifact digest (all zeros, matching no file) and model metadata are placeholders.
@@ -74,13 +120,13 @@ Unresolved: feature units, the soreness scale's direction and anchors, and the m
 `prior_injury` are not defined in these sources, so labels are neutral.
 
 ## Planned
-Explanation view (L11-3), scenario comparison (L11-4), optional local history of
+Scenario comparison (L11-4), optional local history of
 predefined synthetic fixtures (L11-5), development-service integration (L11-6), final accessibility and
 documentation (L11-7).
 
 ## Not included
-Live service access, proxy, database, persistence, charts, accounts, deployment and real personal data.
-No accessibility conformance is claimed. Screen readers have not been tested. The prediction form needs
+Live service access, proxy, database, persistence, accounts, deployment and real personal data.
+No accessibility conformance is claimed. Screen readers have not been tested. The forms need
 JavaScript. Units are shown only where a field name states them (km, hours).
 
 ## Local resources
