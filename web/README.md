@@ -163,7 +163,12 @@ unverified in Chromium.
   few pixels wide; read the printed values. A zero value has no visible bar, and that
   geometry is not verified in Chromium for this chart.
 - `/scenarios`: grouped and difference Recharts charts. At 360 px, small bars are only a few pixels wide and
-  direction labels wrap onto two lines. Below 360 px, table text is smaller (10 px).
+  direction labels wrap onto two lines.
+
+**Reduced text on very narrow screens.** The explanation table's submitted-value cells and the scenario comparison
+direction-label table's feature names and labels use 10 px text under the `max-[359px]` responsive variant. Other
+numerical columns retain their normal text sizing. Automated reflow checks passed at a 320 px viewport width. 10 px
+text is still harder to read.
 
 On narrow screens all three workflow routes place the result below the form, so you must scroll to it; focus does not move.
 
@@ -190,23 +195,35 @@ response for inputs that have since changed is discarded; a pending request is a
 error wording is written for fixtures.
 
 ## Privacy
-Inputs and results live only in page memory. Chromium tests walk every form and result state and find no
-`localStorage`, `sessionStorage`, cookies, IndexedDB databases, Cache Storage entries, service workers, query
-strings, console messages or requests other than same-origin `GET`s. The code adds no analytics or logging.
-This is not a complete audit of the framework or browser internals.
+Inputs and results live only in page memory. One Chromium test walks twelve states: the overview; the three input
+forms; successful prediction, explanation, comparison and differences-view results; validation errors on the three
+workflows; and an explanation-ineligible input. In those states it found no `localStorage`, `sessionStorage`,
+cookies, IndexedDB databases, Cache Storage entries, service workers, query strings or console messages, and only
+same-origin `GET` requests. **Unsupported-fixture failure results were not covered by this walk.**
+
+Separately, a pattern search of the non-test source found no analytics or logging calls. That is static inspection,
+not a runtime result. This is not a comprehensive privacy or security audit.
 
 ## Accessibility
 Practical checks, oriented to WCAG 2.2 AA. **No conformance is claimed.**
 - axe-core 4.13.0 (via `@axe-core/playwright`), tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`,
-  twelve page states at 1280 and 360 px: no violations. On explanation and comparison results the
-  `color-contrast` rule left some chart text "incomplete" (it could not decide); that text was only inspected by eye.
+  twelve page states at 1280 and 360 px: no violations, nothing suppressed.
+- **Incomplete:** at each width the `color-contrast` rule could not decide 14 nodes on the explanation result, 19 on
+  the comparison result and 14 on the differences view. Their identities were not recorded; that they are chart text
+  is an inference. The differences chart was not manually inspected during L11-7, and no manual inspection resolved
+  these findings.
 - Chromium tests also cover the skip link, keyboard journeys, focus on the first invalid field, one `h1` and no
-  skipped heading levels, unique IDs, 3:1 contrast of input borders and comparison chart marks against white, and
-  no horizontal overflow or split numbers at a 320 px viewport.
+  skipped heading levels, unique IDs, 3:1 contrast against white of input, selector and secondary-button borders and
+  of the paired comparison chart marks, and no horizontal overflow or split numbers at a 320 px viewport.
+  Explanation bars and focus indicators were not measured.
+- Manual inspection was partial: comparison input forms, validation errors, the lower overview and wrapped navigation
+  were not inspected, and final reinspection was incomplete.
 - Not done: actual browser zoom (only viewport width was changed), screen readers, other browsers, forced colours,
   text-spacing overrides. Charts disable animation; the app defines no other motion.
 
 ## Project status
+Full record: [docs/level-11-dashboard.md](../docs/level-11-dashboard.md). Formal closure and publication are pending.
+
 | Item | Disposition |
 |---|---|
 | L11-5 optional local history | Deferred by product scope decision; not implemented, not tested |
