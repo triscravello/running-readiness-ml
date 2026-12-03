@@ -222,7 +222,10 @@ Practical checks, oriented to WCAG 2.2 AA. **No conformance is claimed.**
   text-spacing overrides. Charts disable animation; the app defines no other motion.
 
 ## Project status
-Full record: [docs/level-11-dashboard.md](../docs/level-11-dashboard.md). Formal closure and publication are pending.
+Full record: [docs/level-11-dashboard.md](../docs/level-11-dashboard.md). Level 11 is formally closed with qualified
+local technical acceptance, within its fixture-only scope. The accepted implementation and closure documentation were
+integrated into local `main`. The dashboard has no backend integration and executes no model. Publication and remote
+CI observation are separate administrative steps.
 
 | Item | Disposition |
 |---|---|

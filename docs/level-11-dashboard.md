@@ -8,10 +8,10 @@ this page. For day-to-day use see [web/README.md](../web/README.md).
 
 ## 1. Status and accepted scope
 
-**Intended final disposition:** *LEVEL 11 IMPLEMENTATION COMPLETE — FIXTURE-ONLY EDUCATIONAL DASHBOARD; QUALIFIED
-LOCAL TECHNICAL ACCEPTANCE.*
+**Final disposition:** *LEVEL 11 CLOSED — IMPLEMENTATION COMPLETE WITH QUALIFIED LOCAL TECHNICAL ACCEPTANCE;
+RESTRICTED TO A FIXTURE-ONLY EDUCATIONAL DASHBOARD.*
 
-**Formal closure and publication are pending** separate authorization.
+Publication and remote CI observation are separately controlled (section 15).
 
 The accepted scope is a local, session-only dashboard that shows hand-authored synthetic response fixtures. It
 does not execute the trained model and has no connection to any backend. Every page states:
@@ -138,6 +138,9 @@ Privacy verification is bounded to that source and those states. It is not a com
 | L11-6 overall | Dispositioned with restricted fixture-only scope |
 | L11-7 | TECHNICAL PASS; QUALIFIED LOCAL ACCEPTANCE; PROCEDURAL COMPLIANCE QUALIFIED BY INCOMPLETE MANUAL VERIFICATION |
 | L11-8A | TECHNICAL PASS; QUALIFIED ACCEPTANCE; **STRICT PROCEDURAL COMPLIANCE FAIL** LIMITED TO AUTOMATIC HARNESS-GENERATED SCRATCH OUTPUT |
+| L11-8B | TECHNICAL PASS; FINAL DOCUMENTATION COMMITTED LOCALLY; STRICT PROCEDURAL COMPLIANCE PASS BASED ON REPORTED OBSERVATIONS |
+| L11-8C | PREFLIGHT PASS; CONTROLLED STOP (authorization sequencing discrepancy); PROCEDURAL COMPLIANCE PASS BASED ON REPORTED OBSERVATIONS |
+| L11-8C-R1 | TECHNICAL PASS; LOCAL INTEGRATION COMPLETE; STRICT PROCEDURAL COMPLIANCE PASS BASED ON REPORTED OBSERVATIONS |
 
 - **L11-1** deviation: scratch output not authorized by that step was created. The failure is preserved.
 - **L11-4** history: the first authorization applied the materiality policy to probability, which the contract does
@@ -160,7 +163,21 @@ Linear, no merges, on branch `level11/l11-1-foundation`, from Level 8 baseline
 | L11-7 | `2014e81e93186660089f3f5eb3c1e50cbba1b6eb` | feat(web): finish fixture-only dashboard QA and documentation |
 
 Against the baseline these five commits touch 67 unique paths: 65 added, 2 modified (`.gitignore`, `README.md`),
-none deleted. The commits are unsigned. This page and its README edits are not part of those commits.
+none deleted. The commits are unsigned. This page and its README edits are not part of those five.
+
+A sixth commit, the closure documentation commit, added this page:
+`9916ecd03e4ea7eb0ee5af51b21de74f556efa2e`, *docs(web): reconcile Level 11 closure and verification limits*. With it
+the paths total 68: 66 added, 2 modified. Later status-only documentation changes are not listed here.
+
+**Local integration (as reported).** The target was commit `9916ecd03e4ea7eb0ee5af51b21de74f556efa2e`, tree
+`a2db7204bfb43e2c8058a9862e66112cab3d3ca3`.
+
+- A first attempt (L11-8C) stopped before changing anything: switching to the old `main` first would have exposed
+  ignored frontend build output as untracked files. This was a flaw in the authorized sequence.
+- In L11-8C-R1, ancestry was verified, then `git update-ref`, given the expected old `main` reference, advanced
+  `main` to the accepted descendant. With both branches at the same commit, `git switch main` succeeded.
+- Integration created or rewrote no commit and made no merge commit. The feature branch was preserved, and the
+  working tree and index were clean afterward.
 
 ## 9. Local verification evidence
 
@@ -292,8 +309,10 @@ npm run test:e2e           # needs a current build; uses port 3100
 
 ## 15. Closure and publication status
 
-- The five implementation commits exist **locally only**; the branch has no upstream.
-- This closure document records the five Level 11 implementation commits and their qualified local acceptance.
-  Formal closure, integration into main, publication and remote CI observation are separately controlled steps.
-- Nothing has been pushed, merged, tagged, released or deployed.
-- **Level 11 is not formally closed or published.**
+Level 11 is formally closed with qualified local technical acceptance. The accepted implementation and closure
+documentation were integrated into local main. Publication and remote CI observation are separately controlled
+administrative steps. This document records the local closure evidence and does not establish a successful remote
+publication or CI run.
+
+Remote CI was not verified at the time of the local closure assessment. Closure establishes no deployment, release
+or production readiness, and removes none of the limitations in section 13.
