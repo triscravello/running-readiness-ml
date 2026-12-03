@@ -14,7 +14,7 @@ const select = "mt-1 block w-full rounded border border-slate-400 bg-white px-3 
 const cell = "px-1 py-2 align-top sm:px-2";
 const exact = (value: number) => (value === 0 ? "0" : value.toExponential(3));
 
-function Numbers({ items }: { items: [string, string][] }) {
+export function Numbers({ items }: { items: [string, string][] }) {
   return (
     <dl className="grid grid-cols-2 gap-3 text-sm">
       {items.map(([term, value]) => (
@@ -24,6 +24,43 @@ function Numbers({ items }: { items: [string, string][] }) {
         </div>
       ))}
     </dl>
+  );
+}
+
+export function BaselineSection({ baseline }: { baseline: ExplanationResponse["baseline"] }) {
+  return (
+    <section aria-labelledby="baseline-heading" className={card}>
+      <h3 id="baseline-heading" className="font-semibold">Baseline {baseline.id}</h3>
+      <p className="text-sm text-slate-700">
+        The baseline is a zero vector in standardized feature space, which corresponds to the development-feature means
+        in raw space. It is not a raw all-zero input, and it is not an ideal or healthy runner. Its fractional prior
+        injury value is a reference mean, not a fractional injury state.
+      </p>
+      <p className="text-sm font-semibold">
+        The numbers below are synthetic fixture values, not verified historical training statistics.
+      </p>
+      <table className="w-full table-fixed border-collapse text-left text-xs sm:text-sm">
+        <caption className="sr-only">Baseline values by feature</caption>
+        <thead>
+          <tr className="border-b border-slate-400">
+            <th scope="col" className={`${cell} w-1/2`}>Feature</th>
+            <th scope="col" className={cell}>Raw value</th>
+            <th scope="col" className={cell}>Standard&shy;ized</th>
+          </tr>
+        </thead>
+        <tbody>
+          {FEATURES.map((feature) => (
+            <tr key={feature} className="border-b border-slate-200">
+              <th scope="row" className={`${cell} font-medium`}>{FEATURE_LABELS[feature]}</th>
+              <td className={`${cell} font-mono break-all`}>{baseline.raw_values[feature]}</td>
+              <td className={`${cell} font-mono`}>{baseline.standardized_values[feature]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <Numbers items={[["Baseline logit", formatSigned(baseline.logit)], ["Baseline probability", String(baseline.probability)]]} />
+      <p className="text-xs break-words text-slate-700">{baseline.prior_injury_note}</p>
+    </section>
   );
 }
 
@@ -114,38 +151,7 @@ export function ExplanationResult({ data }: { data: ExplanationResponse }) {
         </div>
       </section>
 
-      <section aria-labelledby="baseline-heading" className={card}>
-        <h3 id="baseline-heading" className="font-semibold">Baseline {baseline.id}</h3>
-        <p className="text-sm text-slate-700">
-          The baseline is a zero vector in standardized feature space, which corresponds to the development-feature means
-          in raw space. It is not a raw all-zero input, and it is not an ideal or healthy runner. Its fractional prior
-          injury value is a reference mean, not a fractional injury state.
-        </p>
-        <p className="text-sm font-semibold">
-          The numbers below are synthetic fixture values, not verified historical training statistics.
-        </p>
-        <table className="w-full table-fixed border-collapse text-left text-xs sm:text-sm">
-          <caption className="sr-only">Baseline values by feature</caption>
-          <thead>
-            <tr className="border-b border-slate-400">
-              <th scope="col" className={`${cell} w-1/2`}>Feature</th>
-              <th scope="col" className={cell}>Raw value</th>
-              <th scope="col" className={cell}>Standard&shy;ized</th>
-            </tr>
-          </thead>
-          <tbody>
-            {FEATURES.map((feature) => (
-              <tr key={feature} className="border-b border-slate-200">
-                <th scope="row" className={`${cell} font-medium`}>{FEATURE_LABELS[feature]}</th>
-                <td className={`${cell} font-mono break-all`}>{baseline.raw_values[feature]}</td>
-                <td className={`${cell} font-mono`}>{baseline.standardized_values[feature]}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <Numbers items={[["Baseline logit", formatSigned(baseline.logit)], ["Baseline probability", String(baseline.probability)]]} />
-        <p className="text-xs break-words text-slate-700">{baseline.prior_injury_note}</p>
-      </section>
+      <BaselineSection baseline={baseline} />
 
       <section aria-labelledby="completeness-heading" className={card}>
         <h3 id="completeness-heading" className="font-semibold">Numerical completeness</h3>

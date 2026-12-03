@@ -22,16 +22,20 @@ interface Props {
   onEdit: (feature: Feature, text: string) => void;
   onPreset: (id: PresetId | "") => void;
   register: (feature: Feature) => (element: HTMLElement | null) => void;
+  /** Set when a page has more than one set of fields: keeps IDs and accessible names unique. */
+  scope?: "Original" | "Modified";
 }
 
 /** Controls deliberately have no `name`, so a native submit can never put values in a URL. */
-export function FeatureFields({ values, preset, errors, hint, onEdit, onPreset, register }: Props) {
+export function FeatureFields({ values, preset, errors, hint, onEdit, onPreset, register, scope }: Props) {
+  const prefix = scope ? `${scope.toLowerCase()}-` : "";
+  const context = scope && <span className="sr-only">{scope} </span>;
   return (
     <>
       <div>
-        <label htmlFor="preset" className="font-medium">Synthetic preset</label>
+        <label htmlFor={`${prefix}preset`} className="font-medium">{context}Synthetic preset</label>
         <select
-          id="preset"
+          id={`${prefix}preset`}
           value={preset}
           onChange={(event) => onPreset(event.target.value as PresetId | "")}
           className={`${control} border-slate-400`}
@@ -45,18 +49,20 @@ export function FeatureFields({ values, preset, errors, hint, onEdit, onPreset, 
 
       {FEATURES.map((feature) => {
         const error = errors[feature];
+        const id = `${prefix}${feature}`;
         const shared = {
-          id: feature,
+          id,
           value: values[feature],
           "aria-invalid": error ? true : undefined,
-          "aria-describedby": error ? `${feature}-hint ${feature}-error` : `${feature}-hint`,
+          "aria-describedby": error ? `${id}-hint ${id}-error` : `${id}-hint`,
           "aria-required": true,
           ref: register(feature),
           className: `${control} ${error ? "border-2 border-red-700" : "border-slate-400"}`,
         };
         return (
           <div key={feature}>
-            <label htmlFor={feature} className="font-medium">
+            <label htmlFor={id} className="font-medium">
+              {context}
               {FEATURE_LABELS[feature]}
             </label>
             {feature === "prior_injury" ? (
@@ -69,9 +75,9 @@ export function FeatureFields({ values, preset, errors, hint, onEdit, onPreset, 
               // type="text" keeps invalid text visible to validation; number inputs report it as blank.
               <input {...shared} type="text" inputMode="decimal" onChange={(event) => onEdit(feature, event.target.value)} />
             )}
-            <p id={`${feature}-hint`} className="mt-1 text-sm text-slate-700">{hint(feature)}</p>
+            <p id={`${id}-hint`} className="mt-1 text-sm text-slate-700">{hint(feature)}</p>
             {error && (
-              <p id={`${feature}-error`} className="mt-1 text-sm font-semibold text-red-800">
+              <p id={`${id}-error`} className="mt-1 text-sm font-semibold text-red-800">
                 Error: {error}
               </p>
             )}

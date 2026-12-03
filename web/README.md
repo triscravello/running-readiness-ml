@@ -4,7 +4,7 @@ Synthetic educational feature experiment, not a validated coaching system.
 
 ## Purpose and scope
 A local, development-only interface for exploring the model behind this repository. It has an overview page
-(`/`), fixture-only prediction (`/predict`) and explanation (`/explain`) workflows, typed contracts and tests. It does not call any backend.
+(`/`), fixture-only prediction (`/predict`), explanation (`/explain`) and scenario comparison (`/scenarios`) workflows, typed contracts and tests. It does not call any backend.
 
 ## Commands (run inside `web/`)
 Requires Node 22.12 or later (developed on 22.17.1).
@@ -15,7 +15,7 @@ Requires Node 22.12 or later (developed on 22.17.1).
 | `npm run dev` | Development server on 127.0.0.1:3000 |
 | `npm run build` then `npm start` | Production build, served on loopback |
 | `npm run lint` / `npm run typecheck` | Static checks |
-| `npm test` | Unit and component tests (Vitest), including form parsing and both workflows |
+| `npm test` | Unit and component tests (Vitest), including form parsing and all three workflows |
 | `npx playwright install --only-shell chromium` | One-time browser download |
 | `npm run build && npm run test:e2e` | Browser smoke tests (needs a current build; uses port 3100) |
 
@@ -92,15 +92,68 @@ from a live service, and the interface has no control for forcing them.
 
 **Test coverage of messages.** The explanation component tests render every family above, including the
 numerical-failure and domain-violation messages. Cancellation without a status is tested with a stand-in
-client. The comparison request errors have no screen yet.
+client. All error wording is written for fixtures and must be revisited before live integration.
+
+## Scenario comparison route (`/scenarios`)
+
+**Supported pairs** (order matters; a reversed or other combination shows "No fixture available"):
+
+| Pair | Original | Modified |
+|---|---|---|
+| `small_change` | `class0` | `class0_small_change` |
+| `decision_change` | `class0` | `class1` |
+| `identical` | `near_threshold` | `near_threshold` |
+
+Other identical inputs have no fixture. The identical fixture ranks no features.
+
+**Inputs.** Two forms with five features each. "Copy original to modified" and "Swap scenarios" only edit the
+inputs. Any edit, preset or pair selection, copy, swap or reset clears the result and ignores a pending one.
+
+**Validation.** Both sides must be valid and inside the explanation domain, or nothing is sent. Focus goes to the
+first invalid field (original before modified, canonical order); if all are valid, to the first ineligible field
+in the same order.
+
+**Atomic.** One `compare` call returns the whole comparison or a failure. No partial result is shown, and
+`predict` and `explain` are not called. Every difference is modified minus original.
+
+**Policy `comparison-interpretation.v1`.** Applies only to original attributions, modified attributions and
+attribution differences, in **logit** units: above +0.02 is `toward_class_1`, below −0.02 is `toward_class_0`,
+otherwise `negligible` (both boundaries inclusive). The returned labels are shown; the browser does not
+classify. Overall probability and logit differences have **no materiality classification**. The class
+transition is shown as returned. For example, `small_change` moves probability by +0.0052 (no label) while the
+weekly km attribution difference of +0.03 logit is `toward_class_1`.
+
+**Charts.** "Original and modified" draws both series on one shared symmetric axis (upper light bar original,
+lower dark bar modified). "Attribution differences" draws the returned deltas on their own symmetric axis.
+
+**Ranking.** The response ranks only non-negligible differences. "Returned ranking" (differences view only)
+keeps that order, then lists the other features in canonical order, marked "Unranked".
+
+**Failures.** Server-side comparison validation is `invalid_comparison_request`, not the field list used by
+prediction and explanation; a body in that other shape is a contract mismatch. Unsupported media type, request
+too large, malformed JSON, duplicate keys, domain violation, overload, unavailability, numerical failure,
+deadline, cancellation, transport failure and contract mismatch are covered by component tests with simulated
+fixture errors or stand-in clients. Nothing retries automatically.
+
+**Privacy and interpretation.** Use hypothetical values; nothing is stored or put in URLs. No scenario is better
+or safer than another, and changing an input here says nothing about what would happen to a person.
+
+**Coverage.** Component tests use the three fixtures; altered values, negative differences, a ranking that differs
+from magnitude order and late responses use stand-ins. Chromium tests draw both views, including the zero
+differences of `small_change` and the all-zero differences of `identical`. Negative *difference* bars are checked
+only in jsdom. This does not cover zero-value geometry on the separate `/explain` chart, which remains
+unverified in Chromium.
 
 ## Visualizations
 - `/predict`: a plain CSS bar showing probability against the threshold. Near the threshold the end of the
   bar and the marker are hard to tell apart; read the printed numbers.
 - `/explain`: the Recharts chart above. At 360 px the plot is narrow, so very small attributions are only a
-  few pixels wide; read the printed values. A zero value has no visible bar.
+  few pixels wide; read the printed values. A zero value has no visible bar, and that
+  geometry is not verified in Chromium for this chart.
+- `/scenarios`: grouped and difference Recharts charts. At 360 px, small bars are only a few pixels wide and
+  direction labels wrap onto two lines.
 
-On narrow screens both routes place the result below the form, so you must scroll to it; focus does not move.
+On narrow screens all three workflow routes place the result below the form, so you must scroll to it; focus does not move.
 
 ## Fixture limitations
 - All values are hand-chosen or derived once from hand-chosen logits and attributions. No model produced them.
@@ -120,7 +173,7 @@ Unresolved: feature units, the soreness scale's direction and anchors, and the m
 `prior_injury` are not defined in these sources, so labels are neutral.
 
 ## Planned
-Scenario comparison (L11-4), optional local history of
+Optional local history of
 predefined synthetic fixtures (L11-5), development-service integration (L11-6), final accessibility and
 documentation (L11-7).
 

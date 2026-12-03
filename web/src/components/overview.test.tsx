@@ -10,7 +10,7 @@ afterEach(cleanup);
 it("renders the overview with one level-1 heading and labelled sections", () => {
   render(<Overview />);
   expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-  for (const name of ["Available now and planned", "Model inputs", "Development-only limitations"]) {
+  for (const name of ["Available now", "Model inputs", "Development-only limitations"]) {
     expect(screen.getByRole("region", { name })).toBeDefined();
   }
 });
@@ -28,18 +28,18 @@ it("indicates fixture mode without implying a backend", () => {
   expect(banner.textContent).not.toMatch(/connected|healthy|live/i);
 });
 
-it("marks prediction and explanation available in fixture mode and comparison planned", () => {
+it("marks all three workflows available in fixture mode", () => {
   render(<Overview />);
-  const region = screen.getByRole("region", { name: "Available now and planned" });
-  expect(within(region).getAllByText("Planned")).toHaveLength(1);
-  expect(within(region).getAllByText("Available in fixture mode")).toHaveLength(2);
-  expect(region.textContent).toContain("Available: this overview, plus prediction and explanation in fixture mode.");
+  const region = screen.getByRole("region", { name: "Available now" });
+  expect(within(region).queryByText("Planned")).toBeNull();
+  expect(within(region).getAllByText("Available in fixture mode")).toHaveLength(3);
+  expect(region.textContent).toContain("plus prediction, explanation and scenario comparison in fixture mode.");
   const links = within(region).getAllByRole("link");
-  expect(links.map((link) => link.getAttribute("href"))).toEqual(["/predict", "/explain"]);
+  expect(links.map((link) => link.getAttribute("href"))).toEqual(["/predict", "/explain", "/scenarios"]);
 });
 
 it("links only to implemented destinations", () => {
   render(<SiteHeader />);
   const targets = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
-  expect(targets).toEqual(["#main", "/", "/predict", "/explain"]);
+  expect(targets).toEqual(["#main", "/", "/predict", "/explain", "/scenarios"]);
 });

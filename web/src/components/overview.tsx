@@ -16,6 +16,7 @@ const CAPABILITIES = [
   },
   {
     title: "Scenario comparison",
+    link: { href: "/scenarios", label: "Open the scenario comparison" },
     body: "Differences between two hypothetical inputs, always modified minus original.",
   },
 ];
@@ -46,24 +47,21 @@ export function Overview() {
       </section>
 
       <section aria-labelledby="status">
-        <h2 id="status" className="text-xl font-semibold text-slate-900">Available now and planned</h2>
+        <h2 id="status" className="text-xl font-semibold text-slate-900">Available now</h2>
         <p className="mt-2 text-slate-700">
-          <strong>Available:</strong> this overview, plus prediction and explanation in fixture mode. Scenario comparison has
-          no screen yet.
+          <strong>Available:</strong> this overview, plus prediction, explanation and scenario comparison in fixture mode.
         </p>
         <ul className="mt-4 grid gap-4 md:grid-cols-3">
           {CAPABILITIES.map((item) => (
             <li key={item.title} className="rounded-lg border border-slate-200 border-t-4 border-t-lime-500 bg-white p-4">
               <p className="inline-block rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold uppercase text-slate-700">
-                {item.link ? "Available in fixture mode" : "Planned"}
+                Available in fixture mode
               </p>
               <h3 className="mt-2 font-semibold text-slate-900">{item.title}</h3>
               <p className="mt-1 text-sm text-slate-700">{item.body}</p>
-              {item.link && (
-                <Link href={item.link.href} className="mt-3 inline-block font-semibold text-slate-900 underline">
-                  {item.link.label}
-                </Link>
-              )}
+              <Link href={item.link.href} className="mt-3 inline-block font-semibold text-slate-900 underline">
+                {item.link.label}
+              </Link>
             </li>
           ))}
         </ul>

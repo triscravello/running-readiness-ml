@@ -7,6 +7,7 @@ const DESTINATIONS = [
   { href: "/", label: "Overview" },
   { href: "/predict", label: "Predict" },
   { href: "/explain", label: "Explain" },
+  { href: "/scenarios", label: "Scenarios" },
 ];
 
 export function SiteHeader() {

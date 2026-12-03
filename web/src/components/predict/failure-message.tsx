@@ -23,7 +23,13 @@ export function describeFailure(failure: ClientFailure): { title: string; body: 
           .join("; ")}`,
       };
     case "comparison_request_error":
-      return { title: "The request was rejected", body: `Error code: ${failure.code}.` };
+      return {
+        title: "The request was rejected",
+        body: [
+          `Error code: ${failure.code}.`,
+          ...(failure.violations ?? []).map((v) => [v.scenario, v.feature && FEATURE_LABELS[v.feature], v.problem].filter(Boolean).join(" ")),
+        ].join(" "),
+      };
     case "overloaded":
       return { title: "Service at capacity", body: `Simulated overload.${retry(failure.retryAfterSeconds)}` };
     case "unavailable":
