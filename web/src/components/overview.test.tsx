@@ -28,16 +28,18 @@ it("indicates fixture mode without implying a backend", () => {
   expect(banner.textContent).not.toMatch(/connected|healthy|live/i);
 });
 
-it("marks all three capabilities as planned, with no links to them", () => {
+it("marks prediction available in fixture mode and the rest planned", () => {
   render(<Overview />);
   const region = screen.getByRole("region", { name: "Available now and planned" });
-  expect(within(region).getAllByText("Planned")).toHaveLength(3);
-  expect(region.textContent).toContain("Available: this overview.");
-  expect(within(region).queryByRole("link")).toBeNull();
+  expect(within(region).getAllByText("Planned")).toHaveLength(2);
+  expect(within(region).getAllByText("Available in fixture mode")).toHaveLength(1);
+  expect(region.textContent).toContain("Available: this overview, and prediction in fixture mode.");
+  const links = within(region).getAllByRole("link");
+  expect(links.map((link) => link.getAttribute("href"))).toEqual(["/predict"]);
 });
 
 it("links only to implemented destinations", () => {
   render(<SiteHeader />);
   const targets = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
-  expect(targets).toEqual(["#main", "/"]);
+  expect(targets).toEqual(["#main", "/", "/predict"]);
 });

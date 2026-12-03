@@ -1,9 +1,12 @@
+import Link from "next/link";
 import { EXPLANATION_RANGES, FEATURES, PREDICTION_BOUNDS, type Feature } from "../lib/contracts/constants";
+import { FEATURE_LABELS } from "../lib/features";
 import { GoverningNotice } from "./governing-notice";
 
 const CAPABILITIES = [
   {
     title: "Prediction",
+    link: { href: "/predict", label: "Open the prediction workflow" },
     body: "A two-class output with a probability and the returned decision threshold. Class 1 is needs_recovery_next_day.",
   },
   {
@@ -15,15 +18,6 @@ const CAPABILITIES = [
     body: "Differences between two hypothetical inputs, always modified minus original.",
   },
 ];
-
-// Neutral labels: units and scale meanings are not documented in the contract sources.
-const LABELS: Record<Feature, string> = {
-  weekly_km_to_date: "Weekly km to date",
-  sleep_hours_last_night: "Sleep hours last night",
-  resting_hr_morning: "Resting HR, morning",
-  soreness_score_evening: "Soreness score, evening",
-  prior_injury: "Prior injury flag",
-};
 
 const LIMITATIONS = [
   "The model was developed on synthetic data. Generalization, medical validity and coaching validity are not established.",
@@ -53,17 +47,22 @@ export function Overview() {
       <section aria-labelledby="status">
         <h2 id="status" className="text-xl font-semibold text-slate-900">Available now and planned</h2>
         <p className="mt-2 text-slate-700">
-          <strong>Available:</strong> this overview. Typed contracts and synthetic fixtures exist in the code but have no
+          <strong>Available:</strong> this overview, and prediction in fixture mode. Explanation and comparison have no
           screens yet.
         </p>
         <ul className="mt-4 grid gap-4 md:grid-cols-3">
           {CAPABILITIES.map((item) => (
             <li key={item.title} className="rounded-lg border border-slate-200 border-t-4 border-t-lime-500 bg-white p-4">
               <p className="inline-block rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold uppercase text-slate-700">
-                Planned
+                {item.link ? "Available in fixture mode" : "Planned"}
               </p>
               <h3 className="mt-2 font-semibold text-slate-900">{item.title}</h3>
               <p className="mt-1 text-sm text-slate-700">{item.body}</p>
+              {item.link && (
+                <Link href={item.link.href} className="mt-3 inline-block font-semibold text-slate-900 underline">
+                  {item.link.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
@@ -75,7 +74,7 @@ export function Overview() {
         <ol className="mt-4 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
           {FEATURES.map((feature) => (
             <li key={feature} className="grid gap-1 px-4 py-3 text-sm sm:grid-cols-3">
-              <span className="font-medium text-slate-900">{LABELS[feature]}</span>
+              <span className="font-medium text-slate-900">{FEATURE_LABELS[feature]}</span>
               <span className="text-slate-700">Prediction: {range(feature, PREDICTION_BOUNDS[feature])}</span>
               <span className="text-slate-700">Explanation: {range(feature, EXPLANATION_RANGES[feature])}</span>
             </li>
