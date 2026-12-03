@@ -1,0 +1,1378 @@
+{
+  "predictions": {
+    "class0": {
+      "probability": 0.22270013882530884,
+      "decision": 0,
+      "threshold": 0.5,
+      "device": "cpu",
+      "selected_approach": "synthetic_fixture"
+    },
+    "class0_small_change": {
+      "probability": 0.22793645057321626,
+      "decision": 0,
+      "threshold": 0.5,
+      "device": "cpu",
+      "selected_approach": "synthetic_fixture"
+    },
+    "class1": {
+      "probability": 0.8909031788043871,
+      "decision": 1,
+      "threshold": 0.5,
+      "device": "cpu",
+      "selected_approach": "synthetic_fixture"
+    },
+    "near_threshold": {
+      "probability": 0.49750002083312506,
+      "decision": 0,
+      "threshold": 0.5,
+      "device": "cpu",
+      "selected_approach": "synthetic_fixture"
+    },
+    "outside_eligibility": {
+      "probability": 0.9168273035060777,
+      "decision": 1,
+      "threshold": 0.5,
+      "device": "cpu",
+      "selected_approach": "synthetic_fixture"
+    }
+  },
+  "explanations": {
+    "class0": {
+      "schema_version": "explanation.v1",
+      "model": {
+        "selected_approach": "synthetic_fixture",
+        "handoff_version": "synthetic_fixture",
+        "development_only": true,
+        "integrity_status": "passed",
+        "artifact_sha256": {
+          "synthetic/not-a-real-artifact": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "evidence_scope": "synthetic_fixture",
+        "model_notice": "SYNTHETIC FIXTURE: hand-authored sample data; no model was run.",
+        "inherited_v1_preprocessing_limitation": "SYNTHETIC FIXTURE: placeholder for the service's preprocessing limitation text."
+      },
+      "prediction": {
+        "probability": 0.22270013882530884,
+        "decision": 0,
+        "threshold": 0.5,
+        "device": "cpu",
+        "selected_approach": "synthetic_fixture",
+        "logit": -1.25,
+        "decision_margin": -1.25
+      },
+      "method": {
+        "name": "integrated_gradients",
+        "library": "captum",
+        "library_version": "0.9.0",
+        "integration": "riemann_middle",
+        "n_steps": 800,
+        "target": "pre_sigmoid_logit",
+        "one_input_per_call": true
+      },
+      "baseline": {
+        "id": "B0",
+        "kind": "standardized_zero_vector",
+        "reference": "development_mean",
+        "raw_values": {
+          "weekly_km_to_date": 32,
+          "sleep_hours_last_night": 6.8,
+          "resting_hr_morning": 51,
+          "soreness_score_evening": 4.5,
+          "prior_injury": 0.167
+        },
+        "standardized_values": {
+          "weekly_km_to_date": 0,
+          "sleep_hours_last_night": 0,
+          "resting_hr_morning": 0,
+          "soreness_score_evening": 0,
+          "prior_injury": 0
+        },
+        "logit": 0.1,
+        "probability": 0.52497918747894,
+        "prior_injury_note": "prior_injury is fractional in B0 (training mean); it is not a valid request value."
+      },
+      "units": "logit units (log-odds contribution relative to baseline B0)",
+      "attributions": [
+        {
+          "feature": "weekly_km_to_date",
+          "value": 28,
+          "standardized_value": -0.6666666666666666,
+          "attribution": -0.15
+        },
+        {
+          "feature": "sleep_hours_last_night",
+          "value": 7.5,
+          "standardized_value": 1.166666666666667,
+          "attribution": -0.45
+        },
+        {
+          "feature": "resting_hr_morning",
+          "value": 49,
+          "standardized_value": -0.6666666666666666,
+          "attribution": -0.2
+        },
+        {
+          "feature": "soreness_score_evening",
+          "value": 2,
+          "standardized_value": -1,
+          "attribution": -0.5
+        },
+        {
+          "feature": "prior_injury",
+          "value": 0,
+          "standardized_value": -0.4477211796246649,
+          "attribution": -0.05
+        }
+      ],
+      "completeness": {
+        "target_difference": -1.35,
+        "attribution_sum": -1.35,
+        "residual": 0,
+        "allowed_residual": 0.00875,
+        "tolerance": {
+          "absolute": 0.002,
+          "relative": 0.005
+        }
+      },
+      "eligibility": {
+        "status": "within_development_ranges",
+        "ranges": {
+          "weekly_km_to_date": [
+            20,
+            45
+          ],
+          "sleep_hours_last_night": [
+            5.5,
+            8
+          ],
+          "resting_hr_morning": [
+            45,
+            57
+          ],
+          "soreness_score_evening": [
+            0,
+            10
+          ],
+          "prior_injury": [
+            0,
+            1
+          ]
+        }
+      },
+      "notices": [
+        "The positive class represents needs_recovery_next_day, the dataset's target; it is not a general readiness score.",
+        "Attributions describe how this model's output behaves relative to the baseline; they are not causal effects and do not show what would happen if a person changed a behaviour.",
+        "The reference is a development-mean baseline (every feature at its training mean). It is not a healthy-runner reference.",
+        "The baseline contains a fractional prior_injury value (about 0.167); it is not an actual runner observation, and that value is not a valid request input.",
+        "The model was developed on synthetic data and is a development-only artifact.",
+        "The inherited preprocessing limitation remains: the historical v1 process used development-wide mean imputation before splitting, and the full inherited history is not claimed to be leakage-free.",
+        "Explanation eligibility is a check against development ranges. It does not establish clinical validity or that an input is statistically in-distribution.",
+        "Numerical completeness (the attributions sum to the logit difference within tolerance) does not establish real-world predictive validity.",
+        "This output is not medical advice."
+      ]
+    },
+    "class0_small_change": {
+      "schema_version": "explanation.v1",
+      "model": {
+        "selected_approach": "synthetic_fixture",
+        "handoff_version": "synthetic_fixture",
+        "development_only": true,
+        "integrity_status": "passed",
+        "artifact_sha256": {
+          "synthetic/not-a-real-artifact": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "evidence_scope": "synthetic_fixture",
+        "model_notice": "SYNTHETIC FIXTURE: hand-authored sample data; no model was run.",
+        "inherited_v1_preprocessing_limitation": "SYNTHETIC FIXTURE: placeholder for the service's preprocessing limitation text."
+      },
+      "prediction": {
+        "probability": 0.22793645057321626,
+        "decision": 0,
+        "threshold": 0.5,
+        "device": "cpu",
+        "selected_approach": "synthetic_fixture",
+        "logit": -1.22,
+        "decision_margin": -1.22
+      },
+      "method": {
+        "name": "integrated_gradients",
+        "library": "captum",
+        "library_version": "0.9.0",
+        "integration": "riemann_middle",
+        "n_steps": 800,
+        "target": "pre_sigmoid_logit",
+        "one_input_per_call": true
+      },
+      "baseline": {
+        "id": "B0",
+        "kind": "standardized_zero_vector",
+        "reference": "development_mean",
+        "raw_values": {
+          "weekly_km_to_date": 32,
+          "sleep_hours_last_night": 6.8,
+          "resting_hr_morning": 51,
+          "soreness_score_evening": 4.5,
+          "prior_injury": 0.167
+        },
+        "standardized_values": {
+          "weekly_km_to_date": 0,
+          "sleep_hours_last_night": 0,
+          "resting_hr_morning": 0,
+          "soreness_score_evening": 0,
+          "prior_injury": 0
+        },
+        "logit": 0.1,
+        "probability": 0.52497918747894,
+        "prior_injury_note": "prior_injury is fractional in B0 (training mean); it is not a valid request value."
+      },
+      "units": "logit units (log-odds contribution relative to baseline B0)",
+      "attributions": [
+        {
+          "feature": "weekly_km_to_date",
+          "value": 29,
+          "standardized_value": -0.5,
+          "attribution": -0.12
+        },
+        {
+          "feature": "sleep_hours_last_night",
+          "value": 7.5,
+          "standardized_value": 1.166666666666667,
+          "attribution": -0.45
+        },
+        {
+          "feature": "resting_hr_morning",
+          "value": 49,
+          "standardized_value": -0.6666666666666666,
+          "attribution": -0.2
+        },
+        {
+          "feature": "soreness_score_evening",
+          "value": 2,
+          "standardized_value": -1,
+          "attribution": -0.5
+        },
+        {
+          "feature": "prior_injury",
+          "value": 0,
+          "standardized_value": -0.4477211796246649,
+          "attribution": -0.05
+        }
+      ],
+      "completeness": {
+        "target_difference": -1.32,
+        "attribution_sum": -1.32,
+        "residual": 0,
+        "allowed_residual": 0.0086,
+        "tolerance": {
+          "absolute": 0.002,
+          "relative": 0.005
+        }
+      },
+      "eligibility": {
+        "status": "within_development_ranges",
+        "ranges": {
+          "weekly_km_to_date": [
+            20,
+            45
+          ],
+          "sleep_hours_last_night": [
+            5.5,
+            8
+          ],
+          "resting_hr_morning": [
+            45,
+            57
+          ],
+          "soreness_score_evening": [
+            0,
+            10
+          ],
+          "prior_injury": [
+            0,
+            1
+          ]
+        }
+      },
+      "notices": [
+        "The positive class represents needs_recovery_next_day, the dataset's target; it is not a general readiness score.",
+        "Attributions describe how this model's output behaves relative to the baseline; they are not causal effects and do not show what would happen if a person changed a behaviour.",
+        "The reference is a development-mean baseline (every feature at its training mean). It is not a healthy-runner reference.",
+        "The baseline contains a fractional prior_injury value (about 0.167); it is not an actual runner observation, and that value is not a valid request input.",
+        "The model was developed on synthetic data and is a development-only artifact.",
+        "The inherited preprocessing limitation remains: the historical v1 process used development-wide mean imputation before splitting, and the full inherited history is not claimed to be leakage-free.",
+        "Explanation eligibility is a check against development ranges. It does not establish clinical validity or that an input is statistically in-distribution.",
+        "Numerical completeness (the attributions sum to the logit difference within tolerance) does not establish real-world predictive validity.",
+        "This output is not medical advice."
+      ]
+    },
+    "class1": {
+      "schema_version": "explanation.v1",
+      "model": {
+        "selected_approach": "synthetic_fixture",
+        "handoff_version": "synthetic_fixture",
+        "development_only": true,
+        "integrity_status": "passed",
+        "artifact_sha256": {
+          "synthetic/not-a-real-artifact": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "evidence_scope": "synthetic_fixture",
+        "model_notice": "SYNTHETIC FIXTURE: hand-authored sample data; no model was run.",
+        "inherited_v1_preprocessing_limitation": "SYNTHETIC FIXTURE: placeholder for the service's preprocessing limitation text."
+      },
+      "prediction": {
+        "probability": 0.8909031788043871,
+        "decision": 1,
+        "threshold": 0.5,
+        "device": "cpu",
+        "selected_approach": "synthetic_fixture",
+        "logit": 2.1,
+        "decision_margin": 2.1
+      },
+      "method": {
+        "name": "integrated_gradients",
+        "library": "captum",
+        "library_version": "0.9.0",
+        "integration": "riemann_middle",
+        "n_steps": 800,
+        "target": "pre_sigmoid_logit",
+        "one_input_per_call": true
+      },
+      "baseline": {
+        "id": "B0",
+        "kind": "standardized_zero_vector",
+        "reference": "development_mean",
+        "raw_values": {
+          "weekly_km_to_date": 32,
+          "sleep_hours_last_night": 6.8,
+          "resting_hr_morning": 51,
+          "soreness_score_evening": 4.5,
+          "prior_injury": 0.167
+        },
+        "standardized_values": {
+          "weekly_km_to_date": 0,
+          "sleep_hours_last_night": 0,
+          "resting_hr_morning": 0,
+          "soreness_score_evening": 0,
+          "prior_injury": 0
+        },
+        "logit": 0.1,
+        "probability": 0.52497918747894,
+        "prior_injury_note": "prior_injury is fractional in B0 (training mean); it is not a valid request value."
+      },
+      "units": "logit units (log-odds contribution relative to baseline B0)",
+      "attributions": [
+        {
+          "feature": "weekly_km_to_date",
+          "value": 42,
+          "standardized_value": 1.6666666666666667,
+          "attribution": 0.25
+        },
+        {
+          "feature": "sleep_hours_last_night",
+          "value": 5.8,
+          "standardized_value": -1.6666666666666667,
+          "attribution": 0.55
+        },
+        {
+          "feature": "resting_hr_morning",
+          "value": 56,
+          "standardized_value": 1.6666666666666667,
+          "attribution": 0.35
+        },
+        {
+          "feature": "soreness_score_evening",
+          "value": 8,
+          "standardized_value": 1.4,
+          "attribution": 0.7
+        },
+        {
+          "feature": "prior_injury",
+          "value": 1,
+          "standardized_value": 2.233243967828418,
+          "attribution": 0.15
+        }
+      ],
+      "completeness": {
+        "target_difference": 2,
+        "attribution_sum": 1.9999999999999998,
+        "residual": -2.220446049250313e-16,
+        "allowed_residual": 0.012,
+        "tolerance": {
+          "absolute": 0.002,
+          "relative": 0.005
+        }
+      },
+      "eligibility": {
+        "status": "within_development_ranges",
+        "ranges": {
+          "weekly_km_to_date": [
+            20,
+            45
+          ],
+          "sleep_hours_last_night": [
+            5.5,
+            8
+          ],
+          "resting_hr_morning": [
+            45,
+            57
+          ],
+          "soreness_score_evening": [
+            0,
+            10
+          ],
+          "prior_injury": [
+            0,
+            1
+          ]
+        }
+      },
+      "notices": [
+        "The positive class represents needs_recovery_next_day, the dataset's target; it is not a general readiness score.",
+        "Attributions describe how this model's output behaves relative to the baseline; they are not causal effects and do not show what would happen if a person changed a behaviour.",
+        "The reference is a development-mean baseline (every feature at its training mean). It is not a healthy-runner reference.",
+        "The baseline contains a fractional prior_injury value (about 0.167); it is not an actual runner observation, and that value is not a valid request input.",
+        "The model was developed on synthetic data and is a development-only artifact.",
+        "The inherited preprocessing limitation remains: the historical v1 process used development-wide mean imputation before splitting, and the full inherited history is not claimed to be leakage-free.",
+        "Explanation eligibility is a check against development ranges. It does not establish clinical validity or that an input is statistically in-distribution.",
+        "Numerical completeness (the attributions sum to the logit difference within tolerance) does not establish real-world predictive validity.",
+        "This output is not medical advice."
+      ]
+    },
+    "near_threshold": {
+      "schema_version": "explanation.v1",
+      "model": {
+        "selected_approach": "synthetic_fixture",
+        "handoff_version": "synthetic_fixture",
+        "development_only": true,
+        "integrity_status": "passed",
+        "artifact_sha256": {
+          "synthetic/not-a-real-artifact": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "evidence_scope": "synthetic_fixture",
+        "model_notice": "SYNTHETIC FIXTURE: hand-authored sample data; no model was run.",
+        "inherited_v1_preprocessing_limitation": "SYNTHETIC FIXTURE: placeholder for the service's preprocessing limitation text."
+      },
+      "prediction": {
+        "probability": 0.49750002083312506,
+        "decision": 0,
+        "threshold": 0.5,
+        "device": "cpu",
+        "selected_approach": "synthetic_fixture",
+        "logit": -0.01,
+        "decision_margin": -0.01
+      },
+      "method": {
+        "name": "integrated_gradients",
+        "library": "captum",
+        "library_version": "0.9.0",
+        "integration": "riemann_middle",
+        "n_steps": 800,
+        "target": "pre_sigmoid_logit",
+        "one_input_per_call": true
+      },
+      "baseline": {
+        "id": "B0",
+        "kind": "standardized_zero_vector",
+        "reference": "development_mean",
+        "raw_values": {
+          "weekly_km_to_date": 32,
+          "sleep_hours_last_night": 6.8,
+          "resting_hr_morning": 51,
+          "soreness_score_evening": 4.5,
+          "prior_injury": 0.167
+        },
+        "standardized_values": {
+          "weekly_km_to_date": 0,
+          "sleep_hours_last_night": 0,
+          "resting_hr_morning": 0,
+          "soreness_score_evening": 0,
+          "prior_injury": 0
+        },
+        "logit": 0.1,
+        "probability": 0.52497918747894,
+        "prior_injury_note": "prior_injury is fractional in B0 (training mean); it is not a valid request value."
+      },
+      "units": "logit units (log-odds contribution relative to baseline B0)",
+      "attributions": [
+        {
+          "feature": "weekly_km_to_date",
+          "value": 33,
+          "standardized_value": 0.16666666666666666,
+          "attribution": 0.01
+        },
+        {
+          "feature": "sleep_hours_last_night",
+          "value": 6.9,
+          "standardized_value": 0.16666666666666757,
+          "attribution": -0.03
+        },
+        {
+          "feature": "resting_hr_morning",
+          "value": 51,
+          "standardized_value": 0,
+          "attribution": 0.005
+        },
+        {
+          "feature": "soreness_score_evening",
+          "value": 4.5,
+          "standardized_value": 0,
+          "attribution": -0.015
+        },
+        {
+          "feature": "prior_injury",
+          "value": 0,
+          "standardized_value": -0.4477211796246649,
+          "attribution": -0.08
+        }
+      ],
+      "completeness": {
+        "target_difference": -0.11,
+        "attribution_sum": -0.11,
+        "residual": 0,
+        "allowed_residual": 0.00255,
+        "tolerance": {
+          "absolute": 0.002,
+          "relative": 0.005
+        }
+      },
+      "eligibility": {
+        "status": "within_development_ranges",
+        "ranges": {
+          "weekly_km_to_date": [
+            20,
+            45
+          ],
+          "sleep_hours_last_night": [
+            5.5,
+            8
+          ],
+          "resting_hr_morning": [
+            45,
+            57
+          ],
+          "soreness_score_evening": [
+            0,
+            10
+          ],
+          "prior_injury": [
+            0,
+            1
+          ]
+        }
+      },
+      "notices": [
+        "The positive class represents needs_recovery_next_day, the dataset's target; it is not a general readiness score.",
+        "Attributions describe how this model's output behaves relative to the baseline; they are not causal effects and do not show what would happen if a person changed a behaviour.",
+        "The reference is a development-mean baseline (every feature at its training mean). It is not a healthy-runner reference.",
+        "The baseline contains a fractional prior_injury value (about 0.167); it is not an actual runner observation, and that value is not a valid request input.",
+        "The model was developed on synthetic data and is a development-only artifact.",
+        "The inherited preprocessing limitation remains: the historical v1 process used development-wide mean imputation before splitting, and the full inherited history is not claimed to be leakage-free.",
+        "Explanation eligibility is a check against development ranges. It does not establish clinical validity or that an input is statistically in-distribution.",
+        "Numerical completeness (the attributions sum to the logit difference within tolerance) does not establish real-world predictive validity.",
+        "This output is not medical advice."
+      ]
+    }
+  },
+  "comparisons": {
+    "small_change": {
+      "schema_version": "comparison.v1",
+      "shared": {
+        "model": {
+          "selected_approach": "synthetic_fixture",
+          "handoff_version": "synthetic_fixture",
+          "development_only": true,
+          "integrity_status": "passed",
+          "artifact_sha256": {
+            "synthetic/not-a-real-artifact": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "evidence_scope": "synthetic_fixture",
+          "model_notice": "SYNTHETIC FIXTURE: hand-authored sample data; no model was run.",
+          "inherited_v1_preprocessing_limitation": "SYNTHETIC FIXTURE: placeholder for the service's preprocessing limitation text."
+        },
+        "method": {
+          "name": "integrated_gradients",
+          "library": "captum",
+          "library_version": "0.9.0",
+          "integration": "riemann_middle",
+          "n_steps": 800,
+          "target": "pre_sigmoid_logit",
+          "one_input_per_call": true
+        },
+        "baseline": {
+          "id": "B0",
+          "kind": "standardized_zero_vector",
+          "reference": "development_mean",
+          "raw_values": {
+            "weekly_km_to_date": 32,
+            "sleep_hours_last_night": 6.8,
+            "resting_hr_morning": 51,
+            "soreness_score_evening": 4.5,
+            "prior_injury": 0.167
+          },
+          "standardized_values": {
+            "weekly_km_to_date": 0,
+            "sleep_hours_last_night": 0,
+            "resting_hr_morning": 0,
+            "soreness_score_evening": 0,
+            "prior_injury": 0
+          },
+          "logit": 0.1,
+          "probability": 0.52497918747894,
+          "prior_injury_note": "prior_injury is fractional in B0 (training mean); it is not a valid request value."
+        },
+        "units": "logit units (log-odds contribution relative to baseline B0)",
+        "threshold": 0.5,
+        "device": "cpu",
+        "selected_approach": "synthetic_fixture",
+        "eligibility": {
+          "status": "within_development_ranges",
+          "ranges": {
+            "weekly_km_to_date": [
+              20,
+              45
+            ],
+            "sleep_hours_last_night": [
+              5.5,
+              8
+            ],
+            "resting_hr_morning": [
+              45,
+              57
+            ],
+            "soreness_score_evening": [
+              0,
+              10
+            ],
+            "prior_injury": [
+              0,
+              1
+            ]
+          }
+        },
+        "completeness_tolerance": {
+          "absolute": 0.002,
+          "relative": 0.005
+        }
+      },
+      "original": {
+        "prediction": {
+          "probability": 0.22270013882530884,
+          "decision": 0,
+          "logit": -1.25,
+          "decision_margin": -1.25
+        },
+        "completeness": {
+          "target_difference": -1.35,
+          "attribution_sum": -1.35,
+          "residual": 0,
+          "allowed_residual": 0.00875
+        }
+      },
+      "modified": {
+        "prediction": {
+          "probability": 0.22793645057321626,
+          "decision": 0,
+          "logit": -1.22,
+          "decision_margin": -1.22
+        },
+        "completeness": {
+          "target_difference": -1.32,
+          "attribution_sum": -1.32,
+          "residual": 0,
+          "allowed_residual": 0.0086
+        }
+      },
+      "differences": {
+        "direction": "modified_minus_original",
+        "probability": 0.005236311747907424,
+        "logit": 0.030000000000000027,
+        "decision": {
+          "original": 0,
+          "modified": 0,
+          "changed": false,
+          "transition": "unchanged_0"
+        },
+        "changed_features": [
+          "weekly_km_to_date"
+        ]
+      },
+      "features": [
+        {
+          "feature": "weekly_km_to_date",
+          "input": {
+            "original": 28,
+            "modified": 29,
+            "delta": 1,
+            "changed": true
+          },
+          "standardized": {
+            "original": -0.6666666666666666,
+            "modified": -0.5
+          },
+          "attribution": {
+            "original": -0.15,
+            "modified": -0.12,
+            "delta": 0.03
+          },
+          "original_direction": "toward_class_0",
+          "modified_direction": "toward_class_0",
+          "delta_direction": "toward_class_1"
+        },
+        {
+          "feature": "sleep_hours_last_night",
+          "input": {
+            "original": 7.5,
+            "modified": 7.5,
+            "delta": 0,
+            "changed": false
+          },
+          "standardized": {
+            "original": 1.166666666666667,
+            "modified": 1.166666666666667
+          },
+          "attribution": {
+            "original": -0.45,
+            "modified": -0.45,
+            "delta": 0
+          },
+          "original_direction": "toward_class_0",
+          "modified_direction": "toward_class_0",
+          "delta_direction": "negligible"
+        },
+        {
+          "feature": "resting_hr_morning",
+          "input": {
+            "original": 49,
+            "modified": 49,
+            "delta": 0,
+            "changed": false
+          },
+          "standardized": {
+            "original": -0.6666666666666666,
+            "modified": -0.6666666666666666
+          },
+          "attribution": {
+            "original": -0.2,
+            "modified": -0.2,
+            "delta": 0
+          },
+          "original_direction": "toward_class_0",
+          "modified_direction": "toward_class_0",
+          "delta_direction": "negligible"
+        },
+        {
+          "feature": "soreness_score_evening",
+          "input": {
+            "original": 2,
+            "modified": 2,
+            "delta": 0,
+            "changed": false
+          },
+          "standardized": {
+            "original": -1,
+            "modified": -1
+          },
+          "attribution": {
+            "original": -0.5,
+            "modified": -0.5,
+            "delta": 0
+          },
+          "original_direction": "toward_class_0",
+          "modified_direction": "toward_class_0",
+          "delta_direction": "negligible"
+        },
+        {
+          "feature": "prior_injury",
+          "input": {
+            "original": 0,
+            "modified": 0,
+            "delta": 0,
+            "changed": false
+          },
+          "standardized": {
+            "original": -0.4477211796246649,
+            "modified": -0.4477211796246649
+          },
+          "attribution": {
+            "original": -0.05,
+            "modified": -0.05,
+            "delta": 0
+          },
+          "original_direction": "toward_class_0",
+          "modified_direction": "toward_class_0",
+          "delta_direction": "negligible"
+        }
+      ],
+      "ranking": [
+        "weekly_km_to_date"
+      ],
+      "completeness_of_difference": {
+        "logit_difference": 0.030000000000000027,
+        "attribution_delta_sum": 0.03,
+        "residual": -2.7755575615628914e-17,
+        "residual_bound": 0.01735
+      },
+      "interpretation_policy": {
+        "version": "comparison-interpretation.v1",
+        "materiality_threshold_logit": 0.02,
+        "threshold_is_negligible": true,
+        "applies_to": [
+          "original_attribution",
+          "modified_attribution",
+          "attribution_difference"
+        ],
+        "ranking": "material_attribution_differences_by_descending_magnitude_then_feature_order"
+      },
+      "notices": [
+        "The positive class represents needs_recovery_next_day, the dataset's target; it is not a general readiness score.",
+        "Attributions describe how this model's output behaves relative to the baseline; they are not causal effects and do not show what would happen if a person changed a behaviour.",
+        "The reference is a development-mean baseline (every feature at its training mean). It is not a healthy-runner reference.",
+        "The baseline contains a fractional prior_injury value (about 0.167); it is not an actual runner observation, and that value is not a valid request input.",
+        "The model was developed on synthetic data and is a development-only artifact.",
+        "The inherited preprocessing limitation remains: the historical v1 process used development-wide mean imputation before splitting, and the full inherited history is not claimed to be leakage-free.",
+        "Explanation eligibility is a check against development ranges. It does not establish clinical validity or that an input is statistically in-distribution.",
+        "Numerical completeness (the attributions sum to the logit difference within tolerance) does not establish real-world predictive validity.",
+        "This output is not medical advice.",
+        "All comparison differences are the modified scenario minus the original scenario.",
+        "Comparing hypothetical inputs describes this model only; it does not predict what would happen if a person changed them.",
+        "Changing one input can change the attributions of other features, including features whose inputs did not change.",
+        "The probability is not a validated measure of individual certainty, and a change in the model's decision has no demonstrated real-world meaning."
+      ]
+    },
+    "decision_change": {
+      "schema_version": "comparison.v1",
+      "shared": {
+        "model": {
+          "selected_approach": "synthetic_fixture",
+          "handoff_version": "synthetic_fixture",
+          "development_only": true,
+          "integrity_status": "passed",
+          "artifact_sha256": {
+            "synthetic/not-a-real-artifact": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "evidence_scope": "synthetic_fixture",
+          "model_notice": "SYNTHETIC FIXTURE: hand-authored sample data; no model was run.",
+          "inherited_v1_preprocessing_limitation": "SYNTHETIC FIXTURE: placeholder for the service's preprocessing limitation text."
+        },
+        "method": {
+          "name": "integrated_gradients",
+          "library": "captum",
+          "library_version": "0.9.0",
+          "integration": "riemann_middle",
+          "n_steps": 800,
+          "target": "pre_sigmoid_logit",
+          "one_input_per_call": true
+        },
+        "baseline": {
+          "id": "B0",
+          "kind": "standardized_zero_vector",
+          "reference": "development_mean",
+          "raw_values": {
+            "weekly_km_to_date": 32,
+            "sleep_hours_last_night": 6.8,
+            "resting_hr_morning": 51,
+            "soreness_score_evening": 4.5,
+            "prior_injury": 0.167
+          },
+          "standardized_values": {
+            "weekly_km_to_date": 0,
+            "sleep_hours_last_night": 0,
+            "resting_hr_morning": 0,
+            "soreness_score_evening": 0,
+            "prior_injury": 0
+          },
+          "logit": 0.1,
+          "probability": 0.52497918747894,
+          "prior_injury_note": "prior_injury is fractional in B0 (training mean); it is not a valid request value."
+        },
+        "units": "logit units (log-odds contribution relative to baseline B0)",
+        "threshold": 0.5,
+        "device": "cpu",
+        "selected_approach": "synthetic_fixture",
+        "eligibility": {
+          "status": "within_development_ranges",
+          "ranges": {
+            "weekly_km_to_date": [
+              20,
+              45
+            ],
+            "sleep_hours_last_night": [
+              5.5,
+              8
+            ],
+            "resting_hr_morning": [
+              45,
+              57
+            ],
+            "soreness_score_evening": [
+              0,
+              10
+            ],
+            "prior_injury": [
+              0,
+              1
+            ]
+          }
+        },
+        "completeness_tolerance": {
+          "absolute": 0.002,
+          "relative": 0.005
+        }
+      },
+      "original": {
+        "prediction": {
+          "probability": 0.22270013882530884,
+          "decision": 0,
+          "logit": -1.25,
+          "decision_margin": -1.25
+        },
+        "completeness": {
+          "target_difference": -1.35,
+          "attribution_sum": -1.35,
+          "residual": 0,
+          "allowed_residual": 0.00875
+        }
+      },
+      "modified": {
+        "prediction": {
+          "probability": 0.8909031788043871,
+          "decision": 1,
+          "logit": 2.1,
+          "decision_margin": 2.1
+        },
+        "completeness": {
+          "target_difference": 2,
+          "attribution_sum": 1.9999999999999998,
+          "residual": -2.220446049250313e-16,
+          "allowed_residual": 0.012
+        }
+      },
+      "differences": {
+        "direction": "modified_minus_original",
+        "probability": 0.6682030399790783,
+        "logit": 3.35,
+        "decision": {
+          "original": 0,
+          "modified": 1,
+          "changed": true,
+          "transition": "0_to_1"
+        },
+        "changed_features": [
+          "weekly_km_to_date",
+          "sleep_hours_last_night",
+          "resting_hr_morning",
+          "soreness_score_evening",
+          "prior_injury"
+        ]
+      },
+      "features": [
+        {
+          "feature": "weekly_km_to_date",
+          "input": {
+            "original": 28,
+            "modified": 42,
+            "delta": 14,
+            "changed": true
+          },
+          "standardized": {
+            "original": -0.6666666666666666,
+            "modified": 1.6666666666666667
+          },
+          "attribution": {
+            "original": -0.15,
+            "modified": 0.25,
+            "delta": 0.4
+          },
+          "original_direction": "toward_class_0",
+          "modified_direction": "toward_class_1",
+          "delta_direction": "toward_class_1"
+        },
+        {
+          "feature": "sleep_hours_last_night",
+          "input": {
+            "original": 7.5,
+            "modified": 5.8,
+            "delta": -1.7000000000000002,
+            "changed": true
+          },
+          "standardized": {
+            "original": 1.166666666666667,
+            "modified": -1.6666666666666667
+          },
+          "attribution": {
+            "original": -0.45,
+            "modified": 0.55,
+            "delta": 1
+          },
+          "original_direction": "toward_class_0",
+          "modified_direction": "toward_class_1",
+          "delta_direction": "toward_class_1"
+        },
+        {
+          "feature": "resting_hr_morning",
+          "input": {
+            "original": 49,
+            "modified": 56,
+            "delta": 7,
+            "changed": true
+          },
+          "standardized": {
+            "original": -0.6666666666666666,
+            "modified": 1.6666666666666667
+          },
+          "attribution": {
+            "original": -0.2,
+            "modified": 0.35,
+            "delta": 0.55
+          },
+          "original_direction": "toward_class_0",
+          "modified_direction": "toward_class_1",
+          "delta_direction": "toward_class_1"
+        },
+        {
+          "feature": "soreness_score_evening",
+          "input": {
+            "original": 2,
+            "modified": 8,
+            "delta": 6,
+            "changed": true
+          },
+          "standardized": {
+            "original": -1,
+            "modified": 1.4
+          },
+          "attribution": {
+            "original": -0.5,
+            "modified": 0.7,
+            "delta": 1.2
+          },
+          "original_direction": "toward_class_0",
+          "modified_direction": "toward_class_1",
+          "delta_direction": "toward_class_1"
+        },
+        {
+          "feature": "prior_injury",
+          "input": {
+            "original": 0,
+            "modified": 1,
+            "delta": 1,
+            "changed": true
+          },
+          "standardized": {
+            "original": -0.4477211796246649,
+            "modified": 2.233243967828418
+          },
+          "attribution": {
+            "original": -0.05,
+            "modified": 0.15,
+            "delta": 0.2
+          },
+          "original_direction": "toward_class_0",
+          "modified_direction": "toward_class_1",
+          "delta_direction": "toward_class_1"
+        }
+      ],
+      "ranking": [
+        "soreness_score_evening",
+        "sleep_hours_last_night",
+        "resting_hr_morning",
+        "weekly_km_to_date",
+        "prior_injury"
+      ],
+      "completeness_of_difference": {
+        "logit_difference": 3.35,
+        "attribution_delta_sum": 3.35,
+        "residual": 0,
+        "residual_bound": 0.02075
+      },
+      "interpretation_policy": {
+        "version": "comparison-interpretation.v1",
+        "materiality_threshold_logit": 0.02,
+        "threshold_is_negligible": true,
+        "applies_to": [
+          "original_attribution",
+          "modified_attribution",
+          "attribution_difference"
+        ],
+        "ranking": "material_attribution_differences_by_descending_magnitude_then_feature_order"
+      },
+      "notices": [
+        "The positive class represents needs_recovery_next_day, the dataset's target; it is not a general readiness score.",
+        "Attributions describe how this model's output behaves relative to the baseline; they are not causal effects and do not show what would happen if a person changed a behaviour.",
+        "The reference is a development-mean baseline (every feature at its training mean). It is not a healthy-runner reference.",
+        "The baseline contains a fractional prior_injury value (about 0.167); it is not an actual runner observation, and that value is not a valid request input.",
+        "The model was developed on synthetic data and is a development-only artifact.",
+        "The inherited preprocessing limitation remains: the historical v1 process used development-wide mean imputation before splitting, and the full inherited history is not claimed to be leakage-free.",
+        "Explanation eligibility is a check against development ranges. It does not establish clinical validity or that an input is statistically in-distribution.",
+        "Numerical completeness (the attributions sum to the logit difference within tolerance) does not establish real-world predictive validity.",
+        "This output is not medical advice.",
+        "All comparison differences are the modified scenario minus the original scenario.",
+        "Comparing hypothetical inputs describes this model only; it does not predict what would happen if a person changed them.",
+        "Changing one input can change the attributions of other features, including features whose inputs did not change.",
+        "The probability is not a validated measure of individual certainty, and a change in the model's decision has no demonstrated real-world meaning."
+      ]
+    },
+    "identical": {
+      "schema_version": "comparison.v1",
+      "shared": {
+        "model": {
+          "selected_approach": "synthetic_fixture",
+          "handoff_version": "synthetic_fixture",
+          "development_only": true,
+          "integrity_status": "passed",
+          "artifact_sha256": {
+            "synthetic/not-a-real-artifact": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "evidence_scope": "synthetic_fixture",
+          "model_notice": "SYNTHETIC FIXTURE: hand-authored sample data; no model was run.",
+          "inherited_v1_preprocessing_limitation": "SYNTHETIC FIXTURE: placeholder for the service's preprocessing limitation text."
+        },
+        "method": {
+          "name": "integrated_gradients",
+          "library": "captum",
+          "library_version": "0.9.0",
+          "integration": "riemann_middle",
+          "n_steps": 800,
+          "target": "pre_sigmoid_logit",
+          "one_input_per_call": true
+        },
+        "baseline": {
+          "id": "B0",
+          "kind": "standardized_zero_vector",
+          "reference": "development_mean",
+          "raw_values": {
+            "weekly_km_to_date": 32,
+            "sleep_hours_last_night": 6.8,
+            "resting_hr_morning": 51,
+            "soreness_score_evening": 4.5,
+            "prior_injury": 0.167
+          },
+          "standardized_values": {
+            "weekly_km_to_date": 0,
+            "sleep_hours_last_night": 0,
+            "resting_hr_morning": 0,
+            "soreness_score_evening": 0,
+            "prior_injury": 0
+          },
+          "logit": 0.1,
+          "probability": 0.52497918747894,
+          "prior_injury_note": "prior_injury is fractional in B0 (training mean); it is not a valid request value."
+        },
+        "units": "logit units (log-odds contribution relative to baseline B0)",
+        "threshold": 0.5,
+        "device": "cpu",
+        "selected_approach": "synthetic_fixture",
+        "eligibility": {
+          "status": "within_development_ranges",
+          "ranges": {
+            "weekly_km_to_date": [
+              20,
+              45
+            ],
+            "sleep_hours_last_night": [
+              5.5,
+              8
+            ],
+            "resting_hr_morning": [
+              45,
+              57
+            ],
+            "soreness_score_evening": [
+              0,
+              10
+            ],
+            "prior_injury": [
+              0,
+              1
+            ]
+          }
+        },
+        "completeness_tolerance": {
+          "absolute": 0.002,
+          "relative": 0.005
+        }
+      },
+      "original": {
+        "prediction": {
+          "probability": 0.49750002083312506,
+          "decision": 0,
+          "logit": -0.01,
+          "decision_margin": -0.01
+        },
+        "completeness": {
+          "target_difference": -0.11,
+          "attribution_sum": -0.11,
+          "residual": 0,
+          "allowed_residual": 0.00255
+        }
+      },
+      "modified": {
+        "prediction": {
+          "probability": 0.49750002083312506,
+          "decision": 0,
+          "logit": -0.01,
+          "decision_margin": -0.01
+        },
+        "completeness": {
+          "target_difference": -0.11,
+          "attribution_sum": -0.11,
+          "residual": 0,
+          "allowed_residual": 0.00255
+        }
+      },
+      "differences": {
+        "direction": "modified_minus_original",
+        "probability": 0,
+        "logit": 0,
+        "decision": {
+          "original": 0,
+          "modified": 0,
+          "changed": false,
+          "transition": "unchanged_0"
+        },
+        "changed_features": []
+      },
+      "features": [
+        {
+          "feature": "weekly_km_to_date",
+          "input": {
+            "original": 33,
+            "modified": 33,
+            "delta": 0,
+            "changed": false
+          },
+          "standardized": {
+            "original": 0.16666666666666666,
+            "modified": 0.16666666666666666
+          },
+          "attribution": {
+            "original": 0.01,
+            "modified": 0.01,
+            "delta": 0
+          },
+          "original_direction": "negligible",
+          "modified_direction": "negligible",
+          "delta_direction": "negligible"
+        },
+        {
+          "feature": "sleep_hours_last_night",
+          "input": {
+            "original": 6.9,
+            "modified": 6.9,
+            "delta": 0,
+            "changed": false
+          },
+          "standardized": {
+            "original": 0.16666666666666757,
+            "modified": 0.16666666666666757
+          },
+          "attribution": {
+            "original": -0.03,
+            "modified": -0.03,
+            "delta": 0
+          },
+          "original_direction": "toward_class_0",
+          "modified_direction": "toward_class_0",
+          "delta_direction": "negligible"
+        },
+        {
+          "feature": "resting_hr_morning",
+          "input": {
+            "original": 51,
+            "modified": 51,
+            "delta": 0,
+            "changed": false
+          },
+          "standardized": {
+            "original": 0,
+            "modified": 0
+          },
+          "attribution": {
+            "original": 0.005,
+            "modified": 0.005,
+            "delta": 0
+          },
+          "original_direction": "negligible",
+          "modified_direction": "negligible",
+          "delta_direction": "negligible"
+        },
+        {
+          "feature": "soreness_score_evening",
+          "input": {
+            "original": 4.5,
+            "modified": 4.5,
+            "delta": 0,
+            "changed": false
+          },
+          "standardized": {
+            "original": 0,
+            "modified": 0
+          },
+          "attribution": {
+            "original": -0.015,
+            "modified": -0.015,
+            "delta": 0
+          },
+          "original_direction": "negligible",
+          "modified_direction": "negligible",
+          "delta_direction": "negligible"
+        },
+        {
+          "feature": "prior_injury",
+          "input": {
+            "original": 0,
+            "modified": 0,
+            "delta": 0,
+            "changed": false
+          },
+          "standardized": {
+            "original": -0.4477211796246649,
+            "modified": -0.4477211796246649
+          },
+          "attribution": {
+            "original": -0.08,
+            "modified": -0.08,
+            "delta": 0
+          },
+          "original_direction": "toward_class_0",
+          "modified_direction": "toward_class_0",
+          "delta_direction": "negligible"
+        }
+      ],
+      "ranking": [],
+      "completeness_of_difference": {
+        "logit_difference": 0,
+        "attribution_delta_sum": 0,
+        "residual": 0,
+        "residual_bound": 0.0051
+      },
+      "interpretation_policy": {
+        "version": "comparison-interpretation.v1",
+        "materiality_threshold_logit": 0.02,
+        "threshold_is_negligible": true,
+        "applies_to": [
+          "original_attribution",
+          "modified_attribution",
+          "attribution_difference"
+        ],
+        "ranking": "material_attribution_differences_by_descending_magnitude_then_feature_order"
+      },
+      "notices": [
+        "The positive class represents needs_recovery_next_day, the dataset's target; it is not a general readiness score.",
+        "Attributions describe how this model's output behaves relative to the baseline; they are not causal effects and do not show what would happen if a person changed a behaviour.",
+        "The reference is a development-mean baseline (every feature at its training mean). It is not a healthy-runner reference.",
+        "The baseline contains a fractional prior_injury value (about 0.167); it is not an actual runner observation, and that value is not a valid request input.",
+        "The model was developed on synthetic data and is a development-only artifact.",
+        "The inherited preprocessing limitation remains: the historical v1 process used development-wide mean imputation before splitting, and the full inherited history is not claimed to be leakage-free.",
+        "Explanation eligibility is a check against development ranges. It does not establish clinical validity or that an input is statistically in-distribution.",
+        "Numerical completeness (the attributions sum to the logit difference within tolerance) does not establish real-world predictive validity.",
+        "This output is not medical advice.",
+        "All comparison differences are the modified scenario minus the original scenario.",
+        "Comparing hypothetical inputs describes this model only; it does not predict what would happen if a person changed them.",
+        "Changing one input can change the attributions of other features, including features whose inputs did not change.",
+        "The probability is not a validated measure of individual certainty, and a change in the model's decision has no demonstrated real-world meaning."
+      ]
+    }
+  }
+}

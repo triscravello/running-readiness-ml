@@ -1,0 +1,12 @@
+/* Scan only web/src for class names. */
+@import "tailwindcss" source(none);
+@source "../";
+
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+header :focus-visible {
+  outline-color: #bef264;
+}

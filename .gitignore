@@ -36,3 +36,12 @@ level4-evidence.zip
 
 # Generated Level 7 serving context
 build/level7-context/
+
+# Web dashboard (web/)
+web/node_modules/
+web/.next/
+web/coverage/
+web/test-results/
+web/playwright-report/
+web/next-env.d.ts
+web/*.tsbuildinfo
