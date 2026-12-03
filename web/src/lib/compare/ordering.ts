@@ -14,3 +14,6 @@ export function orderByRanking<T extends { feature: string }>(
     ...rows.filter((row) => !ranking.includes(row.feature)),
   ];
 }
+
+/** A ranking that names a feature twice is malformed. It is rejected, never repaired. */
+export const hasRepeatedEntries = (ranking: readonly string[]) => new Set(ranking).size !== ranking.length;

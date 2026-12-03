@@ -4,7 +4,8 @@ Synthetic educational feature experiment, not a validated coaching system.
 
 ## Purpose and scope
 A local, development-only interface for exploring the model behind this repository. It has an overview page
-(`/`), fixture-only prediction (`/predict`), explanation (`/explain`) and scenario comparison (`/scenarios`) workflows, typed contracts and tests. It does not call any backend.
+(`/`), fixture-only prediction (`/predict`), explanation (`/explain`) and scenario comparison (`/scenarios`) workflows, typed contracts and tests. It is fixture-only: it calls no backend, runs no model and is not a
+production inference application. Every page states "Synthetic sample data; no model is running."
 
 ## Commands (run inside `web/`)
 Requires Node 22.12 or later (developed on 22.17.1).
@@ -17,7 +18,7 @@ Requires Node 22.12 or later (developed on 22.17.1).
 | `npm run lint` / `npm run typecheck` | Static checks |
 | `npm test` | Unit and component tests (Vitest), including form parsing and all three workflows |
 | `npx playwright install --only-shell chromium` | One-time browser download |
-| `npm run build && npm run test:e2e` | Browser smoke tests (needs a current build; uses port 3100) |
+| `npm run build && npm run test:e2e` | Browser tests, including the automated accessibility scan (needs a current build; uses port 3100) |
 
 The npm scripts disable Next.js telemetry. If you run `next` directly, set `NEXT_TELEMETRY_DISABLED=1`.
 
@@ -53,7 +54,7 @@ valid input shows "No fixture available"; nothing is estimated or interpolated.
 recomputed. Class 1 is `needs_recovery_next_day`. Class 0 does not establish readiness or health. Extra
 decimals are shown when four would make the probability and threshold look equal. All results are synthetic.
 
-**State.** Editing, choosing a preset or resetting clears the result, and a late response is ignored. Values
+**State.** Editing, choosing a preset that fills the inputs, or resetting clears the result, and a late response is ignored. Values
 stay in page memory only: no storage, cookies, URL parameters, analytics or logging. Reloading clears them.
 
 ## Explanation route (`/explain`)
@@ -107,7 +108,11 @@ client. All error wording is written for fixtures and must be revisited before l
 Other identical inputs have no fixture. The identical fixture ranks no features.
 
 **Inputs.** Two forms with five features each. "Copy original to modified" and "Swap scenarios" only edit the
-inputs. Any edit, preset or pair selection, copy, swap or reset clears the result and ignores a pending one.
+inputs. Any edit, selection of a preset or supported pair (which replaces inputs), copy, swap or reset clears the
+result and ignores a pending one.
+
+**Custom values.** Choosing "Custom values" in a preset or pair selector changes no input, so a displayed result
+and its submitted-input snapshot stay as they are. This applies to all three workflows.
 
 **Validation.** Both sides must be valid and inside the explanation domain, or nothing is sent. Focus goes to the
 first invalid field (original before modified, canonical order); if all are valid, to the first ineligible field
@@ -139,7 +144,14 @@ fixture errors or stand-in clients. Nothing retries automatically.
 or safer than another, and changing an input here says nothing about what would happen to a person.
 
 **Coverage.** Component tests use the three fixtures; altered values, negative differences, a ranking that differs
-from magnitude order and late responses use stand-ins. Chromium tests draw both views, including the zero
+from magnitude order, returned directions, threshold, probabilities, logits, margins, input differences and class
+transition, and late responses use stand-ins. A stand-in test shows only that the browser displays what it is
+given; it says nothing about what a backend would send.
+
+**Malformed ranking.** The wire schema allows a ranking that repeats a feature. The page then shows "Malformed
+ranking" and no result; the ranking is not de-duplicated. Other ranking rules are not checked.
+
+**Geometry coverage.** No fixture has a negative comparison difference or a zero explanation attribution. Chromium tests draw both views, including the zero
 differences of `small_change` and the all-zero differences of `identical`. Negative *difference* bars are checked
 only in jsdom. This does not cover zero-value geometry on the separate `/explain` chart, which remains
 unverified in Chromium.
@@ -151,7 +163,7 @@ unverified in Chromium.
   few pixels wide; read the printed values. A zero value has no visible bar, and that
   geometry is not verified in Chromium for this chart.
 - `/scenarios`: grouped and difference Recharts charts. At 360 px, small bars are only a few pixels wide and
-  direction labels wrap onto two lines.
+  direction labels wrap onto two lines. Below 360 px, table text is smaller (10 px).
 
 On narrow screens all three workflow routes place the result below the form, so you must scroll to it; focus does not move.
 
@@ -172,14 +184,42 @@ The Python sources are authoritative; `src/lib/contracts/` is a hand transcripti
 Unresolved: feature units, the soreness scale's direction and anchors, and the meaning or time window of
 `prior_injury` are not defined in these sources, so labels are neutral.
 
-## Planned
-Optional local history of
-predefined synthetic fixtures (L11-5), development-service integration (L11-6), final accessibility and
-documentation (L11-7).
+## Failure handling and request lifecycle
+Each failure family has its own message. Nothing retries. A second submission while one is pending is ignored; a
+response for inputs that have since changed is discarded; a pending request is aborted on reset or unmount. All
+error wording is written for fixtures.
+
+## Privacy
+Inputs and results live only in page memory. Chromium tests walk every form and result state and find no
+`localStorage`, `sessionStorage`, cookies, IndexedDB databases, Cache Storage entries, service workers, query
+strings, console messages or requests other than same-origin `GET`s. The code adds no analytics or logging.
+This is not a complete audit of the framework or browser internals.
+
+## Accessibility
+Practical checks, oriented to WCAG 2.2 AA. **No conformance is claimed.**
+- axe-core 4.13.0 (via `@axe-core/playwright`), tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`,
+  twelve page states at 1280 and 360 px: no violations. On explanation and comparison results the
+  `color-contrast` rule left some chart text "incomplete" (it could not decide); that text was only inspected by eye.
+- Chromium tests also cover the skip link, keyboard journeys, focus on the first invalid field, one `h1` and no
+  skipped heading levels, unique IDs, 3:1 contrast of input borders and comparison chart marks against white, and
+  no horizontal overflow or split numbers at a 320 px viewport.
+- Not done: actual browser zoom (only viewport width was changed), screen readers, other browsers, forced colours,
+  text-spacing overrides. Charts disable animation; the app defines no other motion.
+
+## Project status
+| Item | Disposition |
+|---|---|
+| L11-5 optional local history | Deferred by product scope decision; not implemented, not tested |
+| L11-6A static integration feasibility | Assessment complete |
+| L11-6B live transport | Deferred; not implemented, not tested |
+| L11-6C real development-service check | Deferred; not executed |
+| Actual backend compatibility | **NOT VERIFIED** |
+| Remote CI | **NOT VERIFIED** |
+
+Last local run: 220 unit and component tests, 28 Chromium tests.
 
 ## Not included
-Live service access, proxy, database, persistence, accounts, deployment and real personal data.
-No accessibility conformance is claimed. Screen readers have not been tested. The forms need
+Live service access, proxy, database, persistence, accounts, deployment and real personal data. The forms need
 JavaScript. Units are shown only where a field name states them (km, hours).
 
 ## Local resources

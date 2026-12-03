@@ -74,6 +74,14 @@ An end-to-end, production-oriented, development-only machine learning system des
 * **Claim boundaries:** attributions describe model behavior, not causes. The model is a synthetic educational experiment with no demonstrated generalization and no medical or coaching validity, and holdout independence is not restored.
 * Details, error contracts, evidence map and limitations: [docs/level-8-explain.md](docs/level-8-explain.md). No Level 8 startup or deployment instructions are given here because none are verified.
 
+### Level 11: Educational Dashboard (Fixture-Only)
+* **What it is:** a Next.js and TypeScript dashboard in [`web/`](web/README.md) with typed, contract-driven prediction, explanation and scenario-comparison workflows.
+* **What it is not:** it **does not execute the trained model** or call any service. It shows hand-authored synthetic sample data, stores nothing, and is not a production inference application.
+* **Deferred:** optional local history and integration with the actual service. Backend compatibility is **NOT VERIFIED**.
+* **Local verification:** lint, type check, build, 220 unit/component tests and 28 Chromium tests. Remote CI is **NOT VERIFIED**; accessibility conformance is **not established**.
+* Level 11 closes **no** Level 8 operational verification gap. The development-only model scope, the inherited preprocessing limitation, and the holdout and generalization qualifications are unchanged. In particular, the historical v1 process used development-wide mean imputation before splitting, so the inherited history is not claimed to be leakage-free.
+* Synthetic educational feature experiment, not a validated coaching system.
+
 ---
 
 ## Security & Verification Guarantees

@@ -12,7 +12,7 @@ import { CLASS_NAMES } from "../predict/prediction-result";
 import { ComparisonChart, type ChartView } from "./comparison-chart";
 
 const card = "min-w-0 space-y-3 rounded-lg border border-slate-200 bg-white p-3 sm:p-4";
-const select = "mt-1 block w-full rounded border border-slate-400 bg-white px-3 py-2 text-base";
+const select = "mt-1 block w-full rounded border border-slate-500 bg-white px-3 py-2 text-base";
 const table = "w-full table-fixed border-collapse text-left text-xs sm:text-sm";
 const cell = "px-1 py-2 align-top break-words sm:px-2";
 const number = `${cell} font-mono break-all`;
@@ -44,16 +44,16 @@ function Table({ caption, head, rows, words }: TableProps) {
       <thead>
         <tr className="border-b border-slate-400">
           {head.map((title, index) => (
-            <th key={title} scope="col" className={`${cell} ${index === 0 ? (words ? "w-[28%]" : "w-[31%]") : ""}`}>{title}</th>
+            <th key={title} scope="col" className={`${cell} ${index === 0 ? (words ? "w-[28%] max-[359px]:w-[23%]" : "w-[31%]") : ""}`}>{title}</th>
           ))}
         </tr>
       </thead>
       <tbody>
         {rows.map(([name, ...values], index) => (
           <tr key={index} className="border-b border-slate-200">
-            <th scope="row" className={`${cell} font-medium`}>{name}</th>
+            <th scope="row" className={`${cell} font-medium ${words ? "max-[359px]:text-[0.625rem]" : ""}`}>{name}</th>
             {values.map((value, column) => (
-              <td key={column} className={words ? "px-0.5 py-2 align-top font-mono sm:px-2" : number}>{value}</td>
+              <td key={column} className={words ? "px-0.5 py-2 align-top font-mono max-[359px]:text-[0.625rem] sm:px-2" : number}>{value}</td>
             ))}
           </tr>
         ))}

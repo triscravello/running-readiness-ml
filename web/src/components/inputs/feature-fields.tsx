@@ -38,7 +38,7 @@ export function FeatureFields({ values, preset, errors, hint, onEdit, onPreset, 
           id={`${prefix}preset`}
           value={preset}
           onChange={(event) => onPreset(event.target.value as PresetId | "")}
-          className={`${control} border-slate-400`}
+          className={`${control} border-slate-500`}
         >
           <option value="">Custom values</option>
           {(Object.keys(PRESET_INPUTS) as PresetId[]).map((id) => (
@@ -57,7 +57,7 @@ export function FeatureFields({ values, preset, errors, hint, onEdit, onPreset, 
           "aria-describedby": error ? `${id}-hint ${id}-error` : `${id}-hint`,
           "aria-required": true,
           ref: register(feature),
-          className: `${control} ${error ? "border-2 border-red-700" : "border-slate-400"}`,
+          className: `${control} ${error ? "border-2 border-red-700" : "border-slate-500"}`,
         };
         return (
           <div key={feature}>

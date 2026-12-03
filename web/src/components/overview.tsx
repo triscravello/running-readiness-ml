@@ -38,10 +38,11 @@ export function Overview() {
     <div className="space-y-10">
       <section aria-labelledby="purpose" className="space-y-4">
         <h1 id="purpose" className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          Explore how a small model responds to five inputs
+          Explore sample model outputs for five inputs
         </h1>
         <p className="max-w-2xl text-slate-700">
-          An educational dashboard about model behaviour. It describes what a model outputs, not the state of any person.
+          An educational dashboard about model behaviour. The values shown are hand-authored samples, no model runs here, and
+          nothing describes the state of any person.
         </p>
         <GoverningNotice />
       </section>

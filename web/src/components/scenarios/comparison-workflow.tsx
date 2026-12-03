@@ -4,6 +4,7 @@ import { COMPARISON_PRESETS, type ComparisonPresetId } from "../../fixtures/pres
 import { FixtureClient } from "../../lib/client/fixture-client";
 import type { DashboardClient } from "../../lib/client/types";
 import { EXPLANATION_RANGES, PREDICTION_BOUNDS, SCENARIOS, type Feature } from "../../lib/contracts/constants";
+import { hasRepeatedEntries } from "../../lib/compare/ordering";
 import { explanationViolations } from "../../lib/contracts/request";
 import { FEATURE_LABELS, FEATURE_UNITS } from "../../lib/features";
 import { parseForm } from "../../lib/predict/form";
@@ -36,6 +37,9 @@ export function ComparisonWorkflow({ client = defaultClient }: { client?: Pick<D
     (id) => COMPARISON_PRESETS[id][0] === sides.original.preset && COMPARISON_PRESETS[id][1] === sides.modified.preset,
   );
 
+  const malformedRanking =
+    state.phase === "done" && state.result.kind === "success" && hasRepeatedEntries(state.result.data.ranking);
+
   let announcement: string;
   switch (state.phase) {
     case "pending":
@@ -50,8 +54,9 @@ export function ComparisonWorkflow({ client = defaultClient }: { client?: Pick<D
       break;
     }
     case "done":
-      announcement =
-        state.result.kind === "success"
+      announcement = malformedRanking
+        ? "Comparison not shown: the response ranking is malformed."
+        : state.result.kind === "success"
           ? `Fixture comparison shown. Class transition: ${state.result.data.differences.decision.transition}.`
           : `${describeFailure(state.result).title}.`;
       break;
@@ -70,7 +75,7 @@ export function ComparisonWorkflow({ client = defaultClient }: { client?: Pick<D
             id="pair"
             value={pair ?? ""}
             onChange={(event) => choosePair(event.target.value as ComparisonPresetId | "")}
-            className="mt-1 block w-full rounded border border-slate-400 bg-white px-3 py-2 text-base"
+            className="mt-1 block w-full rounded border border-slate-500 bg-white px-3 py-2 text-base"
           >
             <option value="">Custom or unsupported combination</option>
             {(Object.keys(PAIR_LABELS) as ComparisonPresetId[]).map((id) => (
@@ -128,7 +133,16 @@ export function ComparisonWorkflow({ client = defaultClient }: { client?: Pick<D
       <section aria-labelledby="result-heading" className="min-w-0 space-y-3">
         <h2 id="result-heading" className="text-xl font-semibold">Result</h2>
         <p role="status" aria-label="Request status" className="text-sm text-slate-700">{announcement}</p>
+        {malformedRanking && (
+          <div className="rounded-lg border-2 border-slate-400 bg-white p-4">
+            <h3 className="font-semibold">Malformed ranking</h3>
+            <p className="mt-1 text-sm text-slate-700">
+              The response ranks a feature more than once. Nothing is shown, and the ranking is not corrected.
+            </p>
+          </div>
+        )}
         {state.phase === "done" &&
+          !malformedRanking &&
           (state.result.kind === "success" ? (
             <ComparisonResult data={state.result.data} />
           ) : (

@@ -22,7 +22,7 @@ export function SiteHeader() {
           <p className="text-2xl font-bold tracking-tight">Running Readiness</p>
           <p className="text-sm font-medium uppercase tracking-widest text-lime-300">Model exploration lab</p>
         </div>
-        <nav aria-label="Primary" className="flex gap-5">
+        <nav aria-label="Primary" className="flex flex-wrap gap-x-4 gap-y-1 sm:gap-x-5">
           {DESTINATIONS.map(({ href, label }) => {
             const current = pathname === href;
             return (

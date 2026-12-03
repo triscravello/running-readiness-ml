@@ -10,7 +10,7 @@ import { CLASS_NAMES } from "../predict/prediction-result";
 import { AttributionChart } from "./attribution-chart";
 
 const card = "space-y-3 rounded-lg border border-slate-200 bg-white p-3 sm:p-4";
-const select = "mt-1 block w-full rounded border border-slate-400 bg-white px-3 py-2 text-base";
+const select = "mt-1 block w-full rounded border border-slate-500 bg-white px-3 py-2 text-base";
 const cell = "px-1 py-2 align-top sm:px-2";
 const exact = (value: number) => (value === 0 ? "0" : value.toExponential(3));
 
@@ -118,9 +118,9 @@ export function ExplanationResult({ data }: { data: ExplanationResponse }) {
           <caption className="sr-only">Attribution by feature</caption>
           <thead>
             <tr className="border-b border-slate-400">
-              <th scope="col" className={`${cell} w-[34%]`}>Feature</th>
-              <th scope="col" className={cell}>Submitted value</th>
-              <th scope="col" className={cell}>Standard&shy;ized value</th>
+              <th scope="col" className={`${cell} w-[34%] max-[359px]:w-[28%]`}>Feature</th>
+              <th scope="col" className={cell}>Sub&shy;mitted value</th>
+              <th scope="col" className={cell}>Stan&shy;dard&shy;ized value</th>
               <th scope="col" className={cell}>Attribu&shy;tion (logit)</th>
             </tr>
           </thead>
@@ -128,7 +128,7 @@ export function ExplanationResult({ data }: { data: ExplanationResponse }) {
             {rows.map((row) => (
               <tr key={row.feature} className="border-b border-slate-200">
                 <th scope="row" className={`${cell} font-medium`}>{FEATURE_LABELS[row.feature]}</th>
-                <td className={`${cell} font-mono break-all`}>{row.value}</td>
+                <td className={`${cell} font-mono break-all max-[359px]:px-0.5 max-[359px]:text-[0.625rem]`}>{row.value}</td>
                 <td className={`${cell} font-mono break-all`}>{formatSigned(row.standardized_value)}</td>
                 <td className={`${cell} font-mono break-all`}>{formatSigned(row.attribution)}</td>
               </tr>
