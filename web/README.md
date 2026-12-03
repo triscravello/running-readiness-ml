@@ -234,9 +234,14 @@ CI observation are separate administrative steps.
 | L11-6B live transport | Deferred; not implemented, not tested |
 | L11-6C real development-service check | Deferred; not executed |
 | Actual backend compatibility | **NOT VERIFIED** |
-| Remote CI | **NOT VERIFIED** |
+| Remote web CI | Passed for published commit `85a0e29` only (below) |
 
 Last local run: 220 unit and component tests, 28 Chromium tests.
+
+Remote web CI passed for published Level 11 commit `85a0e29ab4a466199d25622ee500daa6cd00c00c` on December 3, 2026. GitHub Actions
+[run 47138905433](https://github.com/triscravello/running-readiness-ml/actions/runs/47138905433) completed successfully, including dependency installation, lint,
+type checking, unit and component tests, production build, Chromium installation and browser tests. Remote test steps
+passed; exact remote test counts were not independently observed. This result does not cover later commits.
 
 ## Not included
 Live service access, proxy, database, persistence, accounts, deployment and real personal data. The forms need

@@ -79,7 +79,8 @@ An end-to-end, production-oriented, development-only machine learning system des
 * **What it is not:** it **does not execute the trained model** or call any service. It shows hand-authored synthetic sample data, stores nothing, and is not a production inference application.
 * **Details:** [web/README.md](web/README.md) for use, and [docs/level-11-dashboard.md](docs/level-11-dashboard.md) for dispositions, evidence and limitations. Level 11 is formally closed with qualified local technical acceptance, restricted to a fixture-only educational dashboard.
 * **Deferred:** optional local history and integration with the actual service. Backend compatibility is **NOT VERIFIED**.
-* **Local verification:** lint, type check, build, 220 unit/component tests and 28 Chromium tests. Remote CI is **NOT VERIFIED**; accessibility conformance is **not established**.
+* **Local verification:** lint, type check, build, 220 unit/component tests and 28 Chromium tests. Accessibility conformance is **not established**.
+* **Remote CI:** web CI passed for published Level 11 commit `85a0e29ab4a466199d25622ee500daa6cd00c00c` on December 3, 2026 ([run 47138905433](https://github.com/triscravello/running-readiness-ml/actions/runs/47138905433)). Remote test steps passed; exact remote test counts were not independently observed. This covers that commit only, not later ones.
 * Level 11 closes **no** Level 8 operational verification gap. The development-only model scope, the inherited preprocessing limitation, and the holdout and generalization qualifications are unchanged. In particular, the historical v1 process used development-wide mean imputation before splitting, so the inherited history is not claimed to be leakage-free.
 * Synthetic educational feature experiment, not a validated coaching system.
 
